@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guía Investigación vs Arquitectura - Adopción IA</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #0a0a14;
+            min-height: 100vh;
+            color: #fff;
+        }
+        
+        .header-investigacion {
+            background: linear-gradient(135deg, #6b2d5c, #9b4dca);
+            padding: 25px 40px;
+            border-bottom: 4px solid #c77dff;
+        }
+        
+        .header-arquitectura {
+            background: linear-gradient(135deg, #1e3a5f, #2d5a87);
+            padding: 25px 40px;
+            border-bottom: 4px solid #00d4ff;
+        }
+        
+        .header h1 {
+            font-size: 24px;
+        }
+        
+        .header .subtitle {
+            font-size: 14px;
+            opacity: 0.9;
+            margin-top: 5px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 30px;
+        }
+        
+        .comparison {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .column {
+            border-radius: 15px;
+            overflow: hidden;
+        }
+        
+        .column-investigacion {
+            background: #1a1025;
+        }
+        
+        .column-arquitectura {
+            background: #0f1925;
+        }
+        
+        .column-header {
+            padding: 20px;
+            font-size: 18px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .investiga .column-header {
+            background: #6b2d5c;
+            color: #fff;
+        }
+        
+        .arquitect .column-header {
+            background: #1e3a5f;
+            color: #fff;
+        }
+        
+        .column-content {
+            padding: 20px;
+        }
+        
+        .responsibility {
+            background: rgba(255,255,255,0.05);
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            border-left: 4px solid;
+        }
+        
+        .investiga .responsibility {
+            border-color: #9b4dca;
+        }
+        
+        .arquitect .responsibility {
+            border-color: #00d4ff;
+        }
+        
+        .resp-title {
+            font-weight: bold;
+            font-size: 15px;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .investiga .resp-title {
+            color: #c77dff;
+        }
+        
+        .arquitect .resp-title {
+            color: #00d4ff;
+        }
+        
+        .resp-desc {
+            font-size: 13px;
+            color: #aaa;
+            line-height: 1.5;
+        }
+        
+        .deliverable {
+            background: rgba(255,255,255,0.03);
+            padding: 12px 15px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .deliverable-icon {
+            width: 28px;
+            height: 28px;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+        }
+        
+        .investiga .deliverable-icon {
+            background: #6b2d5c;
+        }
+        
+        .arquitect .deliverable-icon {
+            background: #1e3a5f;
+        }
+        
+        .deliverable-text {
+            font-size: 13px;
+        }
+        
+        .arrow-section {
+            text-align: center;
+            padding: 30px;
+            background: #151525;
+            border-radius: 15px;
+            margin-bottom: 40px;
+        }
+        
+        .arrow-title {
+            font-size: 18px;
+            color: #00d4ff;
+            margin-bottom: 15px;
+        }
+        
+        .arrow-flow {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .flow-box {
+            padding: 15px 25px;
+            border-radius: 10px;
+            font-weight: bold;
+        }
+        
+        .flow-1 {
+            background: #6b2d5c;
+            color: #fff;
+        }
+        
+        .flow-arrow {
+            font-size: 24px;
+            color: #00d4ff;
+        }
+        
+        .flow-2 {
+            background: #1e3a5f;
+            color: #fff;
+        }
+        
+        .flow-3 {
+            background: #28a745;
+            color: #fff;
+        }
+        
+        .checklist-section {
+            background: #151525;
+            padding: 30px;
+            border-radius: 15px;
+        }
+        
+        .checklist-title {
+            font-size: 18px;
+            margin-bottom: 20px;
+            color: #00d4ff;
+        }
+        
+        .checklist-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        
+        .checklist-column {
+            background: #1a1a2e;
+            padding: 20px;
+            border-radius: 10px;
+        }
+        
+        .checklist-subtitle {
+            font-size: 16px;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid;
+        }
+        
+        .investiga .checklist-subtitle {
+            border-color: #9b4dca;
+            color: #c77dff;
+        }
+        
+        .arquitect .checklist-subtitle {
+            border-color: #00d4ff;
+            color: #00d4ff;
+        }
+        
+        .check-item {
+            display: flex;
+            align-items: flex-start;
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+        
+        .check-box {
+            width: 22px;
+            height: 22px;
+            border: 2px solid #444;
+            border-radius: 5px;
+            margin-right: 12px;
+            margin-top: 2px;
+        }
+        
+        .check-text {
+            font-size: 13px;
+            color: #ccc;
+        }
+        
+        .metric-box {
+            background: #1a1a2e;
+            padding: 25px;
+            border-radius: 15px;
+            margin-top: 30px;
+        }
+        
+        .metric-title {
+            font-size: 16px;
+            margin-bottom: 15px;
+            color: #00d4ff;
+        }
+        
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+        }
+        
+        .metric-card {
+            background: #252542;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+        }
+        
+        .metric-value {
+            font-size: 24px;
+            font-weight: bold;
+        }
+        
+        .investiga .metric-value {
+            color: #c77dff;
+        }
+        
+        .arquitect .metric-value {
+            color: #00d4ff;
+        }
+        
+        .metric-label {
+            font-size: 11px;
+            color: #888;
+            margin-top: 5px;
+        }
+        
+        .action-buttons {
+            text-align: center;
+            margin-top: 30px;
+        }
+        
+        .btn {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            margin: 5px;
+            transition: all 0.3s;
+        }
+        
+        .btn-primary {
+            background: #00d4ff;
+            color: #000;
+        }
+        
+        .btn-secondary {
+            background: #6b2d5c;
+            color: #fff;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+        }
+        
+        @media (max-width: 900px) {
+            .comparison {
+                grid-template-columns: 1fr;
+            }
+            .checklist-grid {
+                grid-template-columns: 1fr;
+            }
+            .metrics-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header-investigacion">
+        <h1>🔬 Área de Investigación</h1>
+        <div class="subtitle">Encargada de identificar dolor, cuantificar y presentar caso de negocio</div>
+    </div>
+    
+    <div class="container">
+        <div class="comparison">
+            <!-- INVESTIGACIÓN -->
+            <div class="column column-investigacion">
+                <div class="column-header">
+                    🔬 Área de Investigación
+                </div>
+                <div class="column-content">
+                    <div class="responsibility">
+                        <div class="resp-title">🎯 1. Identificar Oportunidad</div>
+                        <div class="resp-desc">
+                            Descubrir qué equipo/área tiene dolor y qué proceso específico puede mejorar con IA. No "productividad", sino "code review", "tests", etc.
+                        </div>
+                    </div>
+                    
+                    <div class="responsibility">
+                        <div class="resp-title">📊 2. Cuantificar Dolor</div>
+                        <div class="resp-desc">
+                            Medir cuánto nos cuesta el problema actual. Horas perdidas, bugs, rework, delays. Todo en $.
+                        </div>
+                    </div>
+                    
+                    <div class="responsibility">
+                        <div class="resp-title">📈 3. Calcular ROI</div>
+                        <div class="resp-desc">
+                            Proyectar cuánto ahorraremos con IA vs cuánto cuesta implementar.
+                        </div>
+                    </div>
+                    
+                    <div class="responsibility">
+                        <div class="resp-title">📋 4. Definir Métricas</div>
+                        <div class="resp-desc">
+                            Establecer cómo mediremos el éxito (adoption rate, bugs reducidos, tiempo ahorrado).
+                        </div>
+                    </div>
+                    
+                    <h4 style="margin: 20px 0 15px; color: #c77dff;">📦 Entregables</h4>
+                    
+                    <div class="deliverable">
+                        <div class="deliverable-icon">1</div>
+                        <div class="deliverable-text">INTAKE - Área, proceso, personas</div>
+                    </div>
+                    <div class="deliverable">
+                        <div class="deliverable-icon">2</div>
+                        <div class="deliverable-text">BASELINE - Métricas actuales</div>
+                    </div>
+                    <div class="deliverable">
+                        <div class="deliverable-icon">3</div>
+                        <div class="deliverable-text">CASO DE NEGOCIO - ROI proyectado</div>
+                    </div>
+                    <div class="deliverable">
+                        <div class="deliverable-icon">4</div>
+                        <div class="deliverable-text">PROYECTOS - Revisión de proyectos recientes</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- ARQUITECTURA -->
+            <div class="column column-arquitectura">
+                <div class="column-header">
+                    🏗️ Área de Arquitectura
+                </div>
+                <div class="column-content">
+                    <div class="responsibility">
+                        <div class="resp-title">🔍 1. Validar Documentación</div>
+                        <div class="resp-desc">
+                            Revisar que los documentos de Investigación estén completos y los datos sean reales.
+                        </div>
+                    </div>
+                    
+                    <div class="responsibility">
+                        <div class="resp-title">✅ 2. Aprobar/Rechazar</div>
+                        <div class="resp-desc">
+                            Decidir si proceeds el caso de negocio. Si no hay datos suficientes → devolver.
+                        </div>
+                    </div>
+                    
+                    <div class="responsibility">
+                        <div class="resp-title">📅 3. Generar Plan</div>
+                        <div class="resp-desc">
+                            Crear plan detallado con fechas, licencias, champions, formación, timeline de piloto.
+                        </div>
+                    </div>
+                    
+                    <div class="responsibility">
+                        <div class="resp-title">🚀 4. Ejecutar Adopción</div>
+                        <div class="resp-desc">
+                            Implementar el piloto, medir métricas, iterar, decidir si escalar.
+                        </div>
+                    </div>
+                    
+                    <h4 style="margin: 20px 0 15px; color: #00d4ff;">📦 Entregables</h4>
+                    
+                    <div class="deliverable">
+                        <div class="deliverable-icon">1</div>
+                        <div class="deliverable-text">APROBACIÓN - Via/no via</div>
+                    </div>
+                    <div class="deliverable">
+                        <div class="deliverable-icon">2</div>
+                        <div class="deliverable-text">PLAN DE ADOPCIÓN - Fechas, recursos</div>
+                    </div>
+                    <div class="deliverable">
+                        <div class="deliverable-icon">3</div>
+                        <div class="deliverable-text">SETUP TÉCNICO - Licencias, config</div>
+                    </div>
+                    <div class="deliverable">
+                        <div class="deliverable-icon">4</div>
+                        <div class="deliverable-text">REPORTE PILOTO - Resultados</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- FLUJO -->
+        <div class="arrow-section">
+            <div class="arrow-title">🔄 Flujo de Trabajo</div>
+            <div class="arrow-flow">
+                <div class="flow-box flow-1">1. INVESTIGACIÓN<br><small>Identifica dolor</small></div>
+                <div class="flow-arrow">→</div>
+                <div class="flow-box flow-2">2. ARQUITECTURA<br><small>Aprueba y planifica</small></div>
+                <div class="flow-arrow">→</div>
+                <div class="flow-box flow-3">3. EJECUCIÓN<br><small>Piloto y escala</small></div>
+            </div>
+        </div>
+        
+        <!-- CHECKLIST -->
+        <div class="checklist-section">
+            <div class="checklist-title">✅ Checklist de Responsabilidades</div>
+            <div class="checklist-grid">
+                <div class="checklist-column investiga">
+                    <div class="checklist-subtitle">🔬 Área de Investigación</div>
+                    
+                    <div class="check-item">
+                        <div class="check-box"></div>
+                        <div class="check-text">Identificar área/equipo objetivo</div>
+                    </div>
+                    <div class="check-item">
+                        <div class="check-box"></div>
+                        <div class="check-text">Documentar proceso específico a mejorar</div>
+                    </div>
+                    <div class="check-item">
+                        <div class="check-box"></div>
+                        <div class="check-text">Cuantificar personas afectadas</div>
+                    </div>
+                    <div class="check-item">
+                        <div class="check-box"></div>
+                        <div class="check-text">Identificar problemas de negocio ($)</div>
+                    </div>
+                    <div class="check-item">
+                        <div class="check-box"></div>
+                        <div class="check-text">Medir baseline de métricas</div>
+                    </div>
+                    <div class="check-item">
+                        <div class="check-box"></div>
+                        <div class="check-text">Calcular ROI proyectado</div>
+                    </div>
+                    <div class="check-item">
+                        <div class="check-box"></div>
+                        <div class="check-text">Revisar proyectos recientes</div>
+                    </div>
+                    <div class="check-item">
+                        <div class="check-box"></div>
+                        <div class="check-text">Presentar caso de negocio</div>
+                    </div>
+                </div>
+                
+                <div class="checklist-column arquitect">
+                    <div class="checklist-subtitle">🏗️ Área de Arquitectura</div>
+                    
+                    <div class="check-item">
+                        <div class="check-box"></div>
+                        <div class="check-text">Recibir documentos de Investigación</div>
+                    </div>
+                    <div class="check-item">
+                        <div class="check-box"></div>
+                        <div class="check-text">Validar datos y cálculos</div>
+                    </div>
+                    <div class="check-item">
+                        <div class="check-box"></div>
+                        <div class="check-text">Verificar proyectos citados</div>
+                    </div>
+                    <div class="check-item">
+                        <div class="check-box"></div>
+                        <div class="check-text">Aprobar o rechazar con feedback</div>
+                    </div>
+                    <div class="check-item">
+                        <div class="check-box"></div>
+                        <div class="check-text">Generar plan de adopción</div>
+                    </div>
+                    <div class="check-item">
+                        <div class="check-box"></div>
+                        <div class="check-text">Definir licencias y costos</div>
+                    </div>
+                    <div class="check-item">
+                        <div class="check-box"></div>
+                        <div class="check-text">Seleccionar champions</div>
+                    </div>
+                    <div class="check-item">
+                        <div class="check-box"></div>
+                        <div class="check-text">Ejecutar y medir piloto</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- MÉTRICAS -->
+        <div class="metric-box">
+            <div class="metric-title">📊 Ejemplo: Datos que debe presentar Investigación</div>
+            <div class="metrics-grid">
+                <div class="metric-card">
+                    <div class="metric-value" style="color: #c77dff;">9</div>
+                    <div class="metric-label">Personas</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value" style="color: #c77dff;">$117,600</div>
+                    <div class="metric-label">Dolor/año</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value" style="color: #c77dff;">$1,860</div>
+                    <div class="metric-label">Inversión</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value" style="color: #c77dff;">2,016%</div>
+                    <div class="metric-label">ROI</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="action-buttons">
+            <button class="btn btn-secondary" onclick="location.href='guia-investigacion.html'">📋 Guía Investigación</button>
+            <button class="btn btn-primary" onclick="location.href='ia-adoption-app.html'">🚀 App Adopción</button>
+        </div>
+    </div>
+</body>
+</html>

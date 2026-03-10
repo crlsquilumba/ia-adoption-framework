@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ROADMAP-PRACTICO - Timeline Realista</title>
+    <style>
+        body { font-family: 'Calibri', Arial, sans-serif; font-size: 11pt; line-height: 1.6; max-width: 800px; margin: 0 auto; padding: 40px; color: #000; background: #fff; }
+        h1 { font-size: 24pt; color: #1a237e; border-bottom: 3px solid #1a237e; padding-bottom: 10px; }
+        h2 { font-size: 16pt; color: #1a237e; margin-top: 30px; border-bottom: 1px solid #ccc; padding-bottom: 5px; }
+        h3 { font-size: 13pt; color: #283593; margin-top: 20px; }
+        table { width: 100%; border-collapse: collapse; margin: 15px 0; }
+        th, td { border: 1px solid #666; padding: 10px; text-align: left; }
+        th { background-color: #1a237e; color: white; }
+        tr:nth-child(even) { background-color: #f5f5f5; }
+        .info-box { background-color: #e3f2fd; border: 2px solid #1976d2; padding: 15px; margin: 20px 0; border-radius: 5px; }
+        .warning-box { background-color: #fff3cd; border: 2px solid #ffc107; padding: 15px; margin: 20px 0; border-radius: 5px; }
+        .success-box { background-color: #d4edda; border: 2px solid #28a745; padding: 15px; margin: 20px 0; border-radius: 5px; }
+        ul, ol { margin: 10px 0; padding-left: 25px; }
+        li { margin: 5px 0; }
+        hr { border: none; border-top: 2px solid #1a237e; margin: 30px 0; }
+    </style>
+</head>
+<body>
+
+<h1>Roadmap Práctico - Cómo Implementar Sin Locura</h1>
+
+<h2>La Realidad</h2>
+
+<div class="warning-box">
+    <strong>❌ NO HACER:</strong> Aplicar a 5 líneas × 400 personas = LOCURA<br>
+    <strong>✅ HACER:</strong> Elegir 1 línea → Piloto pequeño → Medir → Escalar
+</div>
+
+<hr>
+
+<h2>Selección: ¿Por dónde empezar?</h2>
+
+<h3>Criterios para elegir línea piloto:</h3>
+
+<table>
+    <tr>
+        <th>Criterio</th>
+        <th>Peso</th>
+    </tr>
+    <tr>
+        <td>Dolor cuantificable (sabemos el costo)</td>
+        <td>30%</td>
+    </tr>
+    <tr>
+        <td>Team pequeño y reactivo (20-30 personas)</td>
+        <td>25%</td>
+    </tr>
+    <tr>
+        <td>Tech stack compatible con IA</td>
+        <td>20%</td>
+    </tr>
+    <tr>
+        <td>Sponsor alineado</td>
+        <td>15%</td>
+    </tr>
+    <tr>
+        <td>Resultados rápidos de medir</td>
+        <td>10%</td>
+    </tr>
+</table>
+
+<h3>Análisis rápido de tus 5 líneas:</h3>
+
+<table>
+    <tr>
+        <th>Línea</th>
+        <th>Tamaño</th>
+        <th>Dolor conocido</th>
+        <th>Facilidad</th>
+        <th>Pick</th>
+    </tr>
+    <tr>
+        <td>Power BI</td>
+        <td>30-40</td>
+        <td>Medio</td>
+        <td>Media</td>
+        <td>2°</td>
+    </tr>
+    <tr>
+        <td>Power Automate</td>
+        <td>15-20</td>
+        <td>Alto</td>
+        <td>Alta</td>
+        <td><strong>1°</strong></td>
+    </tr>
+    <tr>
+        <td>Copilot Studio</td>
+        <td>10-15</td>
+        <td>Alto</td>
+        <td>Alta</td>
+        <td><strong>1°</strong></td>
+    </tr>
+    <tr>
+        <td>Low-code .NET</td>
+        <td>50-60</td>
+        <td>Medio</td>
+        <td>Alta</td>
+        <td>3°</td>
+    </tr>
+    <tr>
+        <td>Staff Augmentation</td>
+        <td>250-300</td>
+        <td>Alto</td>
+        <td>Media</td>
+        <td>4°</td>
+    </tr>
+</table>
+
+<hr>
+
+<h2>Recomendación: Empezar por Staff Augmentation</h2>
+
+<div class="info-box">
+    <strong>Por qué:</strong>
+    <ul>
+        <li>Mayor volumen (250-300 devs en cliente)</li>
+        <li>Dolor más claro (código repetitivo, reviews lentos)</li>
+        <li>Impacto financiero más grande</li>
+        <li>Ya usan GitHub → Copilot integra directo</li>
+    </ul>
+</div>
+
+<div class="warning-box">
+    <strong>Por qué NO las otras:</strong>
+    <ul>
+        <li>Power BI: requiere setup especial, analysts no son devs</li>
+        <li>Power Automate: buen candidato pero menor volumen</li>
+        <li>Staff Augmentation: mejor ROI inmediato</li>
+    </ul>
+</div>
+
+<hr>
+
+<h2>Fase 0: Preparación (Semanas 1-2)</h2>
+
+<h3>Antes de dar licencias a alguien:</h3>
+
+<table>
+    <tr>
+        <th>Tarea</th>
+        <th>Responsable</th>
+        <th>Deadline</th>
+    </tr>
+    <tr>
+        <td>Audit de 5 proyectos recientes</td>
+        <td>Investigación</td>
+        <td>Semana 1</td>
+    </tr>
+    <tr>
+        <td>Definir baseline de dolor</td>
+        <td>Lead Piloto</td>
+        <td>Semana 2</td>
+    </tr>
+    <tr>
+        <td>Setup licencias (20-30)</td>
+        <td>Infra</td>
+        <td>Semana 2</td>
+    </tr>
+    <tr>
+        <td>Seleccionar 3 champions</td>
+        <td>Lead Piloto</td>
+        <td>Semana 1</td>
+    </tr>
+    <tr>
+        <td>Crear docs de uso</td>
+        <td>Lead Piloto</td>
+        <td>Semana 2</td>
+    </tr>
+    <tr>
+        <td>Política de uso aprobada</td>
+        <td>Security</td>
+        <td>Semana 2</td>
+    </tr>
+</table>
+
+<div class="warning-box">
+    <strong>No dar licencias hasta NO tener:</strong>
+    <ul>
+        <li><span style="border:1px solid #000; padding:2px 8px;">☐</span> Baseline medido (cuánto tardan hoy, cuántos bugs, etc.)</li>
+        <li><span style="border:1px solid #000; padding:2px 8px;">☐</span> Política de uso aprobada</li>
+        <li><span style="border:1px solid #000; padding:2px 8px;">☐</span> 3 champions entrenados</li>
+        <li><span style="border:1px solid #000; padding:2px 8px;">☐</span> Docs de troubleshooting listos</li>
+    </ul>
+</div>
+
+<hr>
+
+<h2>Fase 1: Piloto tiny (Semanas 3-6)</h2>
+
+<h3>Objetivo: Probar con 5-10 personas, NO 30</h3>
+
+<p><strong>Selección:</strong></p>
+<ul>
+    <li>1 equipo de 5-10 devs (no todo el staff aug)</li>
+    <li>Equipo con proyecto activo</li>
+    <li>Tech lead motivado</li>
+</ul>
+
+<h3>Timeline:</h3>
+
+<table>
+    <tr>
+        <th>Semana</th>
+        <th>Actividad</th>
+    </tr>
+    <tr>
+        <td>Semana 3</td>
+        <td>Setup + Onboarding (5 devs)</td>
+    </tr>
+    <tr>
+        <td>Semana 4</td>
+        <td>Uso en proyecto real</td>
+    </tr>
+    <tr>
+        <td>Semana 5</td>
+        <td>Recolección métricas</td>
+    </tr>
+    <tr>
+        <td>Semana 6</td>
+        <td>Análisis + decisión</td>
+    </tr>
+</table>
+
+<h3>Métricas del piloto tiny:</h3>
+
+<table>
+    <tr>
+        <th>Métrica</th>
+        <th>Baseline (medir antes)</th>
+        <th>Target</th>
+    </tr>
+    <tr>
+        <td>Tiempo por US</td>
+        <td>_hrs</td>
+        <td>-20%</td>
+    </tr>
+    <tr>
+        <td>Bugs en code review</td>
+        <td>_</td>
+        <td>-30%</td>
+    </tr>
+    <tr>
+        <td>Líneas de código</td>
+        <td>_/mes</td>
+        <td>+30%</td>
+    </tr>
+    <tr>
+        <td>Code review time</td>
+        <td>_hrs/PR</td>
+        <td>-40%</td>
+    </tr>
+</table>
+
+<h3>Reglas del piloto:</h3>
+<ul>
+    <li>Solo 5 personas</li>
+    <li>Solo 1 proyecto</li>
+    <li>Solo Copilot (no Claude aún)</li>
+    <li>Medición diaria/semanal</li>
+    <li>Feedback obrigatório</li>
+</ul>
+
+<hr>
+
+<h2>Fase 2: Expansión a 30 (Semanas 7-14)</h2>
+
+<div class="success-box">
+    <strong>Si piloto tiny funcionó → Expandir a 30</strong>
+</div>
+
+<h3>Criterios para escalar:</h3>
+<ul>
+    <li><span style="border:1px solid #000; padding:2px 8px;">☐</span> Adoption rate > 70%</li>
+    <li><span style="border:1px solid #000; padding:2px 8px;">☐</span> Satisfaction > 7/10</li>
+    <li><span style="border:1px solid #000; padding:2px 8px;">☐</span> Mejora en métricas > 15%</li>
+    <li><span style="border:1px solid #000; padding:2px 8px;">☐</span> 0 incidentes de seguridad</li>
+</ul>
+
+<h3>Si NO funcionó:</h3>
+<ul>
+    <li><span style="border:1px solid #000; padding:2px 8px;">☐</span> Analizar por qué falló</li>
+    <li><span style="border:1px solid #000; padding:2px 8px;">☐</span> Ajustar enfoque</li>
+    <li><span style="border:1px solid #000; padding:2px 8px;">☐</span> Nuevo piloto con cambios</li>
+</ul>
+
+<h3>Timeline expansión:</h3>
+
+<table>
+    <tr>
+        <th>Semana</th>
+        <th>Actividad</th>
+        <th>Total devs</th>
+    </tr>
+    <tr>
+        <td>Semana 7-8</td>
+        <td>Agregar 10 devs</td>
+        <td>15</td>
+    </tr>
+    <tr>
+        <td>Semana 9-10</td>
+        <td>Agregar 10 devs</td>
+        <td>25</td>
+    </tr>
+    <tr>
+        <td>Semana 11-12</td>
+        <td>Agregar 5 devs</td>
+        <td>30</td>
+    </tr>
+    <tr>
+        <td>Semana 13-14</td>
+        <td>Análisis mid-pilot</td>
+        <td>30</td>
+    </tr>
+</table>
+
+<hr>
+
+<h2>Fase 3: Consolidar antes de escalar más (Semanas 15-22)</h2>
+
+<h3>Objetivo: Poner orden antes de crecer</h3>
+
+<h3>Checklist para escalar a 100+:</h3>
+
+<ul>
+    <li><span style="border:1px solid #000; padding:2px 8px;">☐</span> Programa de formación estructurado</li>
+    <li><span style="border:1px solid #000; padding:2px 8px;">☐</span> Docs actualizados</li>
+    <li><span style="border:1px solid #000; padding:2px 8px;">☐</span> Canal de soporte operativo</li>
+    <li><span style="border:1px solid #000; padding:2px 8px;">☐</span> Métricas automatizadas</li>
+    <li><span style="border:1px solid #000; padding:2px 8px;">☐</span> Governance definido</li>
+    <li><span style="border:1px solid #000; padding:2px 8px;">☐</span> Budget año 2 aprobado</li>
+</ul>
+
+<hr>
+
+<h2>Resumen Timeline Realista</h2>
+
+<pre>
+AÑO 1:
+├── Trim 1 (Sem 1-12): Piloto tiny (5) → 30 devs
+├── Trim 2 (Sem 13-26): Escalar a 80-100 devs  
+├── Trim 3 (Sem 27-40): Consolidar + preparar año 2
+
+AÑO 2:
+├── Q1: Escalar a 200 devs (Staff Augmentation)
+├── Q2: Añadir Low-code (.NET/Angular)
+├── Q3: Añadir Power Automate
+└── Q4: Evaluar Power BI
+</pre>
+
+<hr>
+
+<h2>Regla de Oro: No Escalar Hasta Que</h2>
+
+<div class="success-box">
+    <ol>
+        <li>Tengas datos reales de mejora</li>
+        <li>El equipo pida más licencias (no tú forzando)</li>
+        <li>Estás seguro del ROI</li>
+        <li>Tengas infraestructura lista</li>
+        <li>Tengas capacidad de soporte</li>
+    </ol>
+</div>
+
+<hr>
+
+<h2>Tu Plan de Acción Ahora</h2>
+
+<h3>Esta semana:</h3>
+<ul>
+    <li><span style="border:1px solid #000; padding:2px 8px;">☐</span> Elegir línea (recomiendo Staff Augmentation)</li>
+    <li><span style="border:1px solid #000; padding:2px 8px;">☐</span> Seleccionar equipo piloto (5-10 devs)</li>
+    <li><span style="border:1px solid #000; padding:2px 8px;">☐</span> Pedir baseline al área de investigación</li>
+</ul>
+
+<h3>Semana 2:</h3>
+<ul>
+    <li><span style="border:1px solid #000; padding:2px 8px;">☐</span> Medir baseline actual</li>
+    <li><span style="border:1px solid #000; padding:2px 8px;">☐</span> Setup 10 licencias</li>
+    <li><span style="border:1px solid #000; padding:2px 8px;">☐</span> Onboardear 3 champions</li>
+</ul>
+
+<h3>Semana 3-6:</h3>
+<ul>
+    <li><span style="border:1px solid #000; padding:2px 8px;">☐</span> Piloto con 5 devs</li>
+    <li><span style="border:1px solid #000; padding:2px 8px;">☐</span> Medir métricas</li>
+    <li><span style="border:1px solid #000; padding:2px 8px;">☐</span> Decidir continuar o no</li>
+</ul>
+
+<hr>
+
+<h2>Cuántas licencias realmente necesitas (año 1)</h2>
+
+<table>
+    <tr>
+        <th>Fase</th>
+        <th>Cuántas</th>
+        <th>Para quién</th>
+    </tr>
+    <tr>
+        <td>Piloto tiny (sem 3-6)</td>
+        <td>10</td>
+        <td>5 devs + 5 extra</td>
+    </tr>
+    <tr>
+        <td>Expansión (sem 7-14)</td>
+        <td>35</td>
+        <td>30 devs + 5 extra</td>
+    </tr>
+    <tr>
+        <td>Consolidación (sem 15-22)</td>
+        <td>50</td>
+        <td>30 devs + 20 crecimiento</td>
+    </tr>
+    <tr>
+        <td>Q4 Expansión</td>
+        <td>100</td>
+        <td>Nuevos equipos</td>
+    </tr>
+</table>
+
+<p><strong>Total año 1: ~100 licencias Copilot</strong></p>
+<p><strong>Costo año 1: ~$12,000</strong></p>
+
+</body>
+</html>

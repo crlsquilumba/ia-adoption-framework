@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>METRICS - Métricas y KPIs</title>
+    <style>
+        body { font-family: 'Calibri', Arial, sans-serif; font-size: 11pt; line-height: 1.6; max-width: 800px; margin: 0 auto; padding: 40px; color: #000; background: #fff; }
+        h1 { font-size: 24pt; color: #1a237e; border-bottom: 3px solid #1a237e; padding-bottom: 10px; }
+        h2 { font-size: 16pt; color: #1a237e; margin-top: 30px; border-bottom: 1px solid #ccc; padding-bottom: 5px; }
+        h3 { font-size: 13pt; color: #283593; margin-top: 20px; }
+        table { width: 100%; border-collapse: collapse; margin: 15px 0; }
+        th, td { border: 1px solid #666; padding: 10px; text-align: left; }
+        th { background-color: #1a237e; color: white; }
+        tr:nth-child(even) { background-color: #f5f5f5; }
+        .info-box { background-color: #e3f2fd; border: 2px solid #1976d2; padding: 15px; margin: 20px 0; border-radius: 5px; }
+        pre { background-color: #f5f5f5; padding: 15px; border-left: 4px solid #1a237e; overflow-x: auto; }
+        ul, ol { margin: 10px 0; padding-left: 25px; }
+        hr { border: none; border-top: 2px solid #1a237e; margin: 30px 0; }
+    </style>
+</head>
+<body>
+
+<h1>Métricas y KPIs - Framework de Adopción IA</h1>
+
+<h2>Resumen</h2>
+
+<p>Este documento define el sistema de métricas para medir el éxito de la adopción de GitHub Copilot y Claude Code. Las métricas están organizadas por dimensión y fase del proyecto.</p>
+
+<hr>
+
+<h2>Dimensiones de Medición</h2>
+
+<ol>
+    <li><strong>Adopción (Adoption):</strong> Mide qué tan rápido y ampliamente se usa la herramienta.</li>
+    <li><strong>Productividad (Productivity):</strong> Mide el impacto en la velocidad de desarrollo.</li>
+    <li><strong>Calidad (Quality):</strong> Mide el impacto en la calidad del código.</li>
+    <li><strong>Negocio (Business):</strong> Mide el ROI y valor de negocio.</li>
+    <li><strong>Satisfacción (Satisfaction):</strong> Mide el sentiment de los usuarios.</li>
+</ol>
+
+<hr>
+
+<h2>KPIs Principales</h2>
+
+<h3>Adoption Rate</h3>
+
+<pre>
+Adoption Rate = (Developers activos / Total developers) × 100
+
+Targets:
+- Fin de piloto (Sem 12): >80%
+- Fin de formación (Sem 18): >90%
+- Fin de escala (Sem 30): >95%
+
+Activos = Usan la herramienta ≥3 días/semana
+</pre>
+
+<h3>Acceptance Rate</h3>
+
+<pre>
+Acceptance Rate = (Sugerencias aceptadas / Total sugerencias) × 100
+
+Benchmark industria: 25-40%
+Targets:
+- Mes 1: >20%
+- Mes 3: >30%
+- Mes 6: >35%
+</pre>
+
+<h3>Productivity Gain</h3>
+
+<pre>
+Productivity Gain = (Tiempo con IA / Tiempo sin IA - 1) × 100
+
+Medido mediante:
+- Time tracking en proyectos comparables
+- Encuestas de auto-reporte
+- Velocity en sprints
+
+Target: >25% mejora en tiempo de desarrollo
+</pre>
+
+<hr>
+
+<h2>Métricas por Fase</h2>
+
+<h3>Fase 1: Investigación</h3>
+
+<table>
+    <tr>
+        <th>Métrica</th>
+        <th>Target</th>
+        <th>Método</th>
+    </tr>
+    <tr>
+        <td>Proyectos mapeados</td>
+        <td>100%</td>
+        <td>Inventario</td>
+    </tr>
+    <tr>
+        <td>Viabilidad técnica</td>
+        <td>Confirmada</td>
+        <td>Technical review</td>
+    </tr>
+    <tr>
+        <td>Presupuesto aprobado</td>
+        <td>100% del solicitado</td>
+        <td>Finance sign-off</td>
+    </tr>
+    <tr>
+        <td>Licencias requeridas</td>
+        <td>Calculado</td>
+        <td>Tool de pricing</td>
+    </tr>
+</table>
+
+<h3>Fase 2: Piloto</h3>
+
+<table>
+    <tr>
+        <th>Métrica</th>
+        <th>Target</th>
+        <th>Método</th>
+    </tr>
+    <tr>
+        <td>Developers en piloto</td>
+        <td>20-30</td>
+        <td>Asignación</td>
+    </tr>
+    <tr>
+        <td>Adoption rate</td>
+        <td>>80%</td>
+        <td>Dashboard Copilot</td>
+    </tr>
+    <tr>
+        <td>Acceptance rate</td>
+        <td>>25%</td>
+        <td>Analytics</td>
+    </tr>
+    <tr>
+        <td>Satisfaction score</td>
+        <td>>7/10</td>
+        <td>Survey</td>
+    </tr>
+    <tr>
+        <td>Bugs en código IA</td>
+        <td><5% increase</td>
+        <td>Code review</td>
+    </tr>
+    <tr>
+        <td>Velocity improvement</td>
+        <td>>20%</td>
+        <td>Sprint data</td>
+    </tr>
+    <tr>
+        <td>Incidentes seguridad</td>
+        <td>0</td>
+        <td>Security logs</td>
+    </tr>
+</table>
+
+<h3>Fase 3: Formación</h3>
+
+<table>
+    <tr>
+        <th>Métrica</th>
+        <th>Target</th>
+        <th>Método</th>
+    </tr>
+    <tr>
+        <td>Nivel 1 completado</td>
+        <td>100%</td>
+        <td>LMS tracking</td>
+    </tr>
+    <tr>
+        <td>Nivel 2 completado</td>
+        <td>>80%</td>
+        <td>LMS tracking</td>
+    </tr>
+    <tr>
+        <td>Nivel 3 completado</td>
+        <td>>20%</td>
+        <td>LMS tracking</td>
+    </tr>
+    <tr>
+        <td>NPS formación</td>
+        <td>>50</td>
+        <td>Survey post-training</td>
+    </tr>
+    <tr>
+        <td>Training engagement</td>
+        <td>>85%</td>
+        <td>Attendance</td>
+    </tr>
+</table>
+
+<h3>Fase 4: Escala</h3>
+
+<table>
+    <tr>
+        <th>Métrica</th>
+        <th>Target</th>
+        <th>Método</th>
+    </tr>
+    <tr>
+        <td>Adoption rate</td>
+        <td>>95%</td>
+        <td>Dashboard</td>
+    </tr>
+    <tr>
+        <td>Líneas con IA</td>
+        <td>>30% total</td>
+        <td>Git analytics</td>
+    </tr>
+    <tr>
+        <td>Productivity gain</td>
+        <td>>25%</td>
+        <td>Multiple</td>
+    </tr>
+    <tr>
+        <td>Bug reduction</td>
+        <td>>15%</td>
+        <td>Jira metrics</td>
+    </tr>
+    <tr>
+        <td>Code review time</td>
+        <td>>20% reduction</td>
+        <td>PR analytics</td>
+    </tr>
+    <tr>
+        <td>Onboarding time</td>
+        <td>>30% reduction</td>
+        <td>HR data</td>
+    </tr>
+</table>
+
+<hr>
+
+<h2>Herramientas de Medición</h2>
+
+<h3>GitHub Copilot Analytics</h3>
+
+<pre>
+# Métricas disponibles en GitHub Enterprise:
+- acceptanceRate
+- linesSuggested
+- linesAccepted
+- activeUsers
+- sessions
+</pre>
+
+<h3>Claude Code Metrics</h3>
+
+<pre>
+# Tracking mediante:
+- Anthropic Console
+- Custom logging
+- Integration hooks
+</pre>
+
+<h3>Encuestas Periódicas</h3>
+
+<table>
+    <tr>
+        <th>Tipo</th>
+        <th>Frecuencia</th>
+        <th>Contenido</th>
+    </tr>
+    <tr>
+        <td>Semanal</td>
+        <td>Durante Piloto</td>
+        <td>Horas usadas, utilidad (1-10), problemas técnicos, feedback</td>
+    </tr>
+    <tr>
+        <td>Mensual</td>
+        <td>Todas las fases</td>
+        <td>NPS, Product Satisfaction Score, Barriers, Suggestions</td>
+    </tr>
+    <tr>
+        <td>Quarterly</td>
+        <td>Trimestral</td>
+        <td>Full satisfaction survey, ROI analysis, Future planning</td>
+    </tr>
+</table>
+
+<hr>
+
+<h2>ROI Calculation</h2>
+
+<h3>Costos (Año 1)</h3>
+
+<table>
+    <tr>
+        <th>Item</th>
+        <th>Costo</th>
+    </tr>
+    <tr>
+        <td>Licencias Copilot (400 × $10 × 12)</td>
+        <td>$48,000</td>
+    </tr>
+    <tr>
+        <td>Licencias Claude Code</td>
+        <td>Por definir</td>
+    </tr>
+    <tr>
+        <td>Programa de formación</td>
+        <td>$15,000-25,000</td>
+    </tr>
+    <tr>
+        <td>Tiempo de implementación</td>
+        <td>$50,000-80,000</td>
+    </tr>
+    <tr>
+        <td><strong>Total</strong></td>
+        <td><strong>$113,000-153,000</strong></td>
+    </tr>
+</table>
+
+<h3>Beneficios</h3>
+
+<table>
+    <tr>
+        <th>Beneficio</th>
+        <th>Estimación</th>
+    </tr>
+    <tr>
+        <td>Productivity gain (25%)</td>
+        <td>2-4 horas/dev/semana</td>
+    </tr>
+    <tr>
+        <td>Reducción bugs (15%)</td>
+        <td>10-20 horas/mes QA</td>
+    </tr>
+    <tr>
+        <td>Reducción code review (20%)</td>
+        <td>5-10 horas/mes/pr</td>
+    </tr>
+    <tr>
+        <td>Onboarding faster (30%)</td>
+        <td>2-4 semanasahorro</td>
+    </tr>
+</table>
+
+<h3>Valor Generado</h3>
+
+<pre>
+Asumiendo:
+- Salario promedio: $80,000/año
+- 400 developers
+- 25% productivity gain = 10 horas/mes
+
+Horas ahorradas/año = 400 × 10 × 12 = 48,000 horas
+Valor = 48,000 × $40/hora = $1,920,000
+
+ROI = ($1,920,000 - $150,000) / $150,000 = 1180%
+</pre>
+
+<hr>
+
+<h2>Alertas y Thresholds</h2>
+
+<table>
+    <tr>
+        <th>Métrica</th>
+        <th>Warning</th>
+        <th>Critical</th>
+    </tr>
+    <tr>
+        <td>Adoption rate</td>
+        <td>&lt;70%</td>
+        <td>&lt;50%</td>
+    </tr>
+    <tr>
+        <td>Acceptance rate</td>
+        <td>&lt;20%</td>
+        <td>&lt;15%</td>
+    </tr>
+    <tr>
+        <td>Satisfaction</td>
+        <td>&lt;6/10</td>
+        <td>&lt;5/10</td>
+    </tr>
+    <tr>
+        <td>Security incidents</td>
+        <td>1</td>
+        <td>2+</td>
+    </tr>
+    <tr>
+        <td>Budget variance</td>
+        <td>>10%</td>
+        <td>>25%</td>
+    </tr>
+</table>
+
+</body>
+</html>

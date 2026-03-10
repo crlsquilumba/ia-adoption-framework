@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>USO-PRACTICO - Quién usa qué</title>
+    <style>
+        body { font-family: 'Calibri', Arial, sans-serif; font-size: 11pt; line-height: 1.6; max-width: 800px; margin: 0 auto; padding: 40px; color: #000; background: #fff; }
+        h1 { font-size: 24pt; color: #1a237e; border-bottom: 3px solid #1a237e; padding-bottom: 10px; }
+        h2 { font-size: 16pt; color: #1a237e; margin-top: 30px; border-bottom: 1px solid #ccc; padding-bottom: 5px; }
+        h3 { font-size: 13pt; color: #283593; margin-top: 20px; }
+        table { width: 100%; border-collapse: collapse; margin: 15px 0; }
+        th, td { border: 1px solid #666; padding: 10px; text-align: left; }
+        th { background-color: #1a237e; color: white; }
+        tr:nth-child(even) { background-color: #f5f5f5; }
+        .info-box { background-color: #e3f2fd; border: 2px solid #1976d2; padding: 15px; margin: 20px 0; border-radius: 5px; }
+        ul, ol { margin: 10px 0; padding-left: 25px; }
+        hr { border: none; border-top: 2px solid #1a237e; margin: 30px 0; }
+    </style>
+</head>
+<body>
+
+<h1>Plan de Uso Práctico - ¿Quién usa qué y para qué?</h1>
+
+<h2>Tu Contexto: 5 Líneas de Negocio</h2>
+
+<table>
+    <tr>
+        <th>Línea</th>
+        <th>Tecnologías</th>
+        <th>Usuarios</th>
+        <th>Dolor Principal</th>
+    </tr>
+    <tr>
+        <td>Power BI</td>
+        <td>DAX, M, Power Query</td>
+        <td>30-40 analysts</td>
+        <td>Modelos lentos, DAX complejo</td>
+    </tr>
+    <tr>
+        <td>Power Automate</td>
+        <td>Flows, RPA</td>
+        <td>15-20 devs</td>
+        <td>Flows rotos, mantenimiento</td>
+    </tr>
+    <tr>
+        <td>Copilot Studio</td>
+        <td>Agents, Azure</td>
+        <td>10-15 devs</td>
+        <td>Agentes no funcionan</td>
+    </tr>
+    <tr>
+        <td>Low-code (.NET/React)</td>
+        <td>.NET, Angular</td>
+        <td>50-60 devs</td>
+        <td>Código espaghetti</td>
+    </tr>
+    <tr>
+        <td>Staff Augmentation</td>
+        <td>Java, Node, Angular</td>
+        <td>250-300 devs</td>
+        <td>Código repetitivo, reviews lentos</td>
+    </tr>
+</table>
+
+<hr>
+
+<h2>Matriz de Asignación: Quién usa qué</h2>
+
+<h3>GitHub Copilot - ¿Para quién?</h3>
+
+<table>
+    <tr>
+        <th>Rol / Área</th>
+        <th>Caso de Uso</th>
+        <th>Frecuencia</th>
+    </tr>
+    <tr>
+        <td>Staff Augmentation (Java)</td>
+        <td>Autocompletar código, boilerplate</td>
+        <td>Daily</td>
+    </tr>
+    <tr>
+        <td>Staff Augmentation (Node)</td>
+        <td>Autocompletar código, boilerplate</td>
+        <td>Daily</td>
+    </tr>
+    <tr>
+        <td>Low-code .NET</td>
+        <td>Autocompletar, refactorizar</td>
+        <td>Daily</td>
+    </tr>
+    <tr>
+        <td>Low-code Angular</td>
+        <td>Componentes, services</td>
+        <td>Daily</td>
+    </tr>
+    <tr>
+        <td>Power Automate</td>
+        <td>Expressions, connectors</td>
+        <td>Daily</td>
+    </tr>
+</table>
+
+<p><strong>Total usuarios Copilot: ~350 developers</strong></p>
+
+<h3>Claude Code - ¿Para quién?</h3>
+
+<table>
+    <tr>
+        <th>Rol / Área</th>
+        <th>Caso de Uso</th>
+        <th>Frecuencia</th>
+    </tr>
+    <tr>
+        <td>Power BI Analysts</td>
+        <td>DAX complejo, M queries</td>
+        <td>3-4x/semana</td>
+    </tr>
+    <tr>
+        <td>Power Automate devs</td>
+        <td>Debug flows, complex logic</td>
+        <td>2-3x/semana</td>
+    </tr>
+    <tr>
+        <td>Staff Augmentation (Senior)</td>
+        <td>Code review asistido</td>
+        <td>Daily</td>
+    </tr>
+    <tr>
+        <td>Staff Augmentation (Lead)</td>
+        <td>Architecture decisions</td>
+        <td>2-3x/semana</td>
+    </tr>
+    <tr>
+        <td>Copilot Studio devs</td>
+        <td>Agentes, Azure Foundry</td>
+        <td>Daily</td>
+    </tr>
+    <tr>
+        <td>Low-code seniors</td>
+        <td>Refactoring, technical debt</td>
+        <td>3-4x/semana</td>
+    </tr>
+</table>
+
+<p><strong>Total usuarios Claude Code: ~80-100 usuarios (seniors + áreas específicas)</strong></p>
+
+<hr>
+
+<h2>Detalle por Línea de Negocio</h2>
+
+<h3>1. Power BI Reports (~30-40 analysts)</h3>
+
+<p><strong>Herramienta principal:</strong> Claude Code</p>
+
+<table>
+    <tr>
+        <th>Caso</th>
+        <th>Qué hace Claude</th>
+        <th>Ejemplo</th>
+    </tr>
+    <tr>
+        <td>DAX complejo</td>
+        <td>Escribe formulas complejas</td>
+        <td>CALCULATE(SUM...), FILTER(...</td>
+    </tr>
+    <tr>
+        <td>Debug de modelo</td>
+        <td>Encuentra errores en relaciones</td>
+        <td>"Why is my measure returning blank?"</td>
+    </tr>
+    <tr>
+        <td>Optimización</td>
+        <td>Mejora performance</td>
+        <td>"Make this DAX faster"</td>
+    </tr>
+    <tr>
+        <td>M Code</td>
+        <td>Escribe Power Query</td>
+        <td>Extracciones, transformaciones</td>
+    </tr>
+    <tr>
+        <td>Documentación</td>
+        <td>Explica el modelo</td>
+        <td>"Explain this data model"</td>
+    </tr>
+</table>
+
+<h4>Métricas a medir:</h4>
+<ul>
+    <li>Tiempo promedio por reporte nuevo: Antes 16hrs → Target 10hrs (37% reducción)</li>
+    <li>Errores en modelos publicados: Antes 15% → Target 5%</li>
+    <li>Tickets de "no funciona el reporte": Antes 45/mes → Target 15/mes</li>
+</ul>
+
+<h3>2. Power Automate / RPA (~15-20 devs)</h3>
+
+<p><strong>Herramienta principal:</strong> Claude Code + Copilot</p>
+
+<table>
+    <tr>
+        <th>Caso</th>
+        <th>Herramienta</th>
+        <th>Qué hace</th>
+    </tr>
+    <tr>
+        <td>Debug de flows rotos</td>
+        <td>Claude</td>
+        <td>"This flow fails at step 5, why?"</td>
+    </tr>
+    <tr>
+        <td>Expresiones complejas</td>
+        <td>Copilot</td>
+        <td>Compose, condition, apply to each</td>
+    </tr>
+    <tr>
+        <td>Diseño de arquitectura</td>
+        <td>Claude</td>
+        <td>"Design a flow that does X"</td>
+    </tr>
+    <tr>
+        <td>Migración de flujos</td>
+        <td>Claude</td>
+        <td>Convert to new environment</td>
+    </tr>
+    <tr>
+        <td>Documentación</td>
+        <td>Claude</td>
+        <td>"Document this flow"</td>
+    </tr>
+</table>
+
+<h4>Métricas a medir:</h4>
+<ul>
+    <li>Flows rotos/mes: Antes 12 → Target 4 (67% reducción)</li>
+    <li>Tiempo en mantenimiento/mes: Antes 80hrs → Target 30hrs</li>
+    <li>Flows nuevos/día: Antes 0.5 → Target 1.5</li>
+</ul>
+
+<h3>3. Copilot Studio + Azure Foundry (~10-15 devs)</h3>
+
+<p><strong>Herramienta principal:</strong> Claude Code</p>
+
+<table>
+    <tr>
+        <th>Caso</th>
+        <th>Qué hace Claude</th>
+    </tr>
+    <tr>
+        <td>Diseño de agents</td>
+        <td>Architecture de agent</td>
+    </tr>
+    <tr>
+        <td>Debug de agents</td>
+        <td>"Why is agent giving wrong response?"</td>
+    </tr>
+    <tr>
+        <td>Prompt engineering</td>
+        <td>Optimizar prompts</td>
+    </tr>
+    <tr>
+        <td>Integración Azure</td>
+        <td>Connectors, API calls</td>
+    </tr>
+    <tr>
+        <td>Testing</td>
+        <td>Generate test cases</td>
+    </tr>
+</table>
+
+<h4>Métricas a medir:</h4>
+<ul>
+    <li>Success rate de agents: Antes 45% → Target 80%</li>
+    <li>Tickets de "el agent no funciona": Antes 30/mes → Target 8/mes</li>
+    <li>Tiempo de desarrollo por agent: Antes 3 sem → Target 1.5 sem</li>
+</ul>
+
+<h3>4. Low-code .NET / Angular (~50-60 devs)</h3>
+
+<p><strong>Herramienta principal:</strong> Copilot</p>
+
+<table>
+    <tr>
+        <th>Caso</th>
+        <th>Qué hace Copilot</th>
+    </tr>
+    <tr>
+        <td>Boilerplate code</td>
+        <td>Models, controllers, services</td>
+    </tr>
+    <tr>
+        <td>Unit tests</td>
+        <td>Generar tests</td>
+    </tr>
+    <tr>
+        <td>CRUD operations</td>
+        <td>Create, read, update, delete</td>
+    </tr>
+    <tr>
+        <td>Componentes Angular</td>
+        <td>Components, services, modules</td>
+    </tr>
+    <tr>
+        <td>Refactoring</td>
+        <td>Mejorar código existente</td>
+    </tr>
+</table>
+
+<h4>Métricas a medir:</h4>
+<ul>
+    <li>Líneas duplicadas: Antes 22% → Target 12%</li>
+    <li>Tiempo por feature: Antes 3 días → Target 2 días</li>
+    <li>Bugs en code review: Antes 3.2/PR → Target 1.5/PR</li>
+</ul>
+
+<h3>5. Staff Augmentation - Java/Node/Angular (~250-300 devs en cliente)</h3>
+
+<p><strong>Herramientas:</strong> Copilot (todos) + Claude (seniors/leads)</p>
+
+<h4>Copilot - Para todos:</h4>
+
+<table>
+    <tr>
+        <th>Caso</th>
+        <th>Qué hace</th>
+    </tr>
+    <tr>
+        <td>Code completion</td>
+        <td>Autocompletar código</td>
+    </tr>
+    <tr>
+        <td>Boilerplate</td>
+        <td>Crear clases, funciones base</td>
+    </tr>
+    <tr>
+        <td>Unit tests</td>
+        <td>Generar tests</td>
+    </tr>
+    <tr>
+        <td>Documentación</td>
+        <td>Comments, README</td>
+    </tr>
+</table>
+
+<h4>Claude - Para Seniors/Leads:</h4>
+
+<table>
+    <tr>
+        <th>Caso</th>
+        <th>Qué hace</th>
+    </tr>
+    <tr>
+        <td>Code review</td>
+        <td>"Review this PR and find issues"</td>
+    </tr>
+    <tr>
+        <td>Arquitectura</td>
+        <td>"Design solution for X"</td>
+    </tr>
+    <tr>
+        <td>Debug</td>
+        <td>"Why is this NullPointer here?"</td>
+    </tr>
+    <tr>
+        <td>Refactoring</td>
+        <td>"Refactor this to use patterns"</td>
+    </tr>
+    <tr>
+        <td>Legacy code</td>
+        <td>"Explain this legacy code"</td>
+    </tr>
+</table>
+
+<h4>Métricas a medir:</h4>
+<ul>
+    <li>Líneas de código/mes/dev: Antes 450 → Target 600 (33% más)</li>
+    <li>Tiempo en code review/PR: Antes 4hrs → Target 2hrs</li>
+    <li>Bugs en producción: Antes 45/release → Target 25</li>
+    <li>Onboarding time: Antes 6 sem → Target 4 sem</li>
+</ul>
+
+<hr>
+
+<h2>Resumen: Cuántas licencias necesitas</h2>
+
+<table>
+    <tr>
+        <th>Herramienta</th>
+        <th>Cantidad</th>
+        <th>Costo</th>
+    </tr>
+    <tr>
+        <td>GitHub Copilot Business</td>
+        <td>350</td>
+        <td>350 × $10 × 12 = $42,000/año</td>
+    </tr>
+    <tr>
+        <td>Claude Code (pro)</td>
+        <td>100</td>
+        <td>100 × $20 × 12 = $24,000/año</td>
+    </tr>
+    <tr>
+        <td><strong>Total licencias</strong></td>
+        <td>450</td>
+        <td><strong>$66,000/año</strong></td>
+    </tr>
+</table>
+
+<hr>
+
+<h2>Quién paga: Distribución de costo</h2>
+
+<table>
+    <tr>
+        <th>Línea</th>
+        <th>% Uso</th>
+        <th>Costo/año</th>
+    </tr>
+    <tr>
+        <td>Power BI</td>
+        <td>15%</td>
+        <td>$9,900</td>
+    </tr>
+    <tr>
+        <td>Power Automate</td>
+        <td>5%</td>
+        <td>$3,300</td>
+    </tr>
+    <tr>
+        <td>Copilot Studio</td>
+        <td>5%</td>
+        <td>$3,300</td>
+    </tr>
+    <tr>
+        <td>Low-code</td>
+        <td>15%</td>
+        <td>$9,900</td>
+    </tr>
+    <tr>
+        <td>Staff Augmentation</td>
+        <td>60%</td>
+        <td>$39,600</td>
+    </tr>
+    <tr>
+        <td><strong>Total</strong></td>
+        <td>100%</td>
+        <td><strong>$66,000</strong></td>
+    </tr>
+</table>
+
+</body>
+</html>

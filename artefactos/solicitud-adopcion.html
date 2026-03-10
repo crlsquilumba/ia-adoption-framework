@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SOLICITUD DE ADOPCIÓN IA</title>
+    <style>
+        body { font-family: 'Calibri', Arial, sans-serif; font-size: 11pt; line-height: 1.5; max-width: 800px; margin: 0 auto; padding: 40px; color: #000; background: #fff; }
+        h1 { font-size: 18pt; color: #1a237e; border-bottom: 2px solid #1a237e; padding-bottom: 8px; }
+        h2 { font-size: 12pt; color: #283593; margin-top: 20px; border-bottom: 1px solid #ddd; padding-bottom: 5px; }
+        .field { margin-bottom: 12px; }
+        .field label { display: block; font-weight: bold; margin-bottom: 4px; font-size: 10pt; }
+        .field input, .field textarea, .field select { width: 100%; padding: 8px; border: 1px solid #666; border-radius: 4px; font-size: 10pt; }
+        .field textarea { height: 50px; resize: vertical; }
+        .money { font-size: 18pt; font-weight: bold; color: #28a745; }
+        .section { background: #f8f9fa; padding: 12px; border-radius: 6px; margin: 12px 0; border-left: 4px solid #1a237e; }
+        .warning { background: #fff3cd; padding: 10px; border-radius: 5px; font-size: 10pt; }
+        table { width: 100%; border-collapse: collapse; margin: 10px 0; }
+        th, td { border: 1px solid #666; padding: 8px; text-align: left; font-size: 10pt; }
+        th { background-color: #1a237e; color: white; }
+        .checklist { font-size: 10pt; }
+        .checklist li { margin: 4px 0; }
+    </style>
+</head>
+<body>
+
+<h1>SOLICITUD DE ADOPCIÓN IA</h1>
+
+<div class="section" style="background: #e3f2fd; border-left-color: #1976d2;">
+    <strong>Nota:</strong> Esta solicitud la envía el ÁREA DE INVESTIGACIÓN con los resultados de su investigación. No importa quién lo solicitó, lo que importa es lo que Investigation encontró.
+</div>
+
+<!-- RESULTADOS DE INVESTIGACIÓN -->
+<h2>1. RESULTADOS DE INVESTIGACIÓN</h2>
+
+<div class="field">
+    <label>Área/equipo evaluado:</label>
+    <input type="text">
+</div>
+
+<div class="field">
+    <label>¿Qué problema encontraron? (Demo/POC):</label>
+    <textarea placeholder="Descripción del problema encontrado en la investigación"></textarea>
+</div>
+
+<div class="field">
+    <label>Evidencia del problema (proyectos analizados):</label>
+    <textarea></textarea>
+</div>
+
+<!-- ANÁLISIS TÉCNICO -->
+<h2>2. ANÁLISIS TÉCNICO</h2>
+
+<div class="field">
+    <label>Herramienta evaluada:</label>
+    <select>
+        <option>GitHub Copilot</option>
+        <option>Claude Code</option>
+        <option>Ambas</option>
+    </select>
+</div>
+
+<div class="field">
+    <label>Compatibilidad técnica:</label>
+    <textarea placeholder="IDEs, versiones, infraestructura"></textarea>
+</div>
+
+<div class="field">
+    <label>Casos de uso identificados:</label>
+    <textarea placeholder="Qué casos de uso funcionaron en el POC"></textarea>
+</div>
+
+<!-- IMPACTO Y COSTOS -->
+<h2>3. IMPACTO Y COSTOS</h2>
+
+<div class="section">
+    <div class="field">
+        <label>¿Cuántas personas se beneficiarían?</label>
+        <input type="text" placeholder="Número de personas">
+    </div>
+    
+    <div class="field">
+        <label>COSTO ANUAL DEL PROBLEMA (sin IA):</label>
+        <input type="text" placeholder="$/año">
+    </div>
+    
+    <div class="field">
+        <label>INVERSIÓN IA (licencias + formación):</label>
+        <input type="text" placeholder="$/año">
+    </div>
+    
+    <div class="field">
+        <label>AHORRO ESTIMADO:</label>
+        <input type="text" placeholder="$/año">
+    </div>
+    
+    <div class="field">
+        <label>ROI (%):</label>
+        <div class="money">_____%</div>
+    </div>
+</div>
+
+<!-- QUÉ NECESITA ARQUITECTURA -->
+<h2>4. QUÉ NECESITA ARQUITECTURA (PARA IMPLEMENTAR)</h2>
+
+<div class="section">
+    <div class="field">
+        <label>¿Cuántas licencias?</label>
+        <input type="text">
+    </div>
+    
+    <div class="field">
+        <label>Presupuesto solicitado:</label>
+        <input type="text" placeholder="$">
+    </div>
+    
+    <div class="field">
+        <label>Fecha estimada de inicio:</label>
+        <input type="text">
+    </div>
+    
+    <div class="field">
+        <label>Recursos necesarios (personas):</label>
+        <input type="text">
+    </div>
+</div>
+
+<!-- VALIDACIÓN -->
+<h2>5. VALIDACIÓN DE INVESTIGACIÓN</h2>
+
+<div class="checklist">
+    <li><input type="checkbox"> Se hizo Demo/POC</li>
+    <li><input type="checkbox"> Datos son de proyectos reales</li>
+    <li><input type="checkbox"> ROI calculado y es > 50%</li>
+    <li><input type="checkbox"> Caso de uso claro</li>
+    <li><input type="checkbox">Compatible técnicamente</li>
+</div>
+
+<!-- APROBACIÓN -->
+<h2>6. APROBACIÓN</h2>
+
+<table>
+    <tr>
+        <th>Rol</th>
+        <th>Nombre</th>
+        <th>Fecha</th>
+        <th>Firma</th>
+    </tr>
+    <tr>
+        <td>Investigación</td>
+        <td></td>
+        <td></td>
+        <td></td>
+    </tr>
+    <tr>
+        <td>Arquitectura</td>
+        <td></td>
+        <td></td>
+        <td></td>
+    </tr>
+</table>
+
+<div class="section" style="background: #f8d7da;">
+    <strong>DECISIÓN:</strong><br><br>
+    <input type="checkbox"> APROBAR - Arquitectura implementa<br>
+    <input type="checkbox"> RECHAZAR - Investigación incompleta<br>
+    <input type="checkbox"> MÁS DATOS - Solicitar adicional
+</div>
+
+</body>
+</html>

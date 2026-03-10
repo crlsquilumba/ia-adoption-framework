@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>IA Adoption Framework</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', sans-serif; background: #0a0a14; color: #fff; }
+        .header { background: linear-gradient(90deg, #1e3a5f, #2d5a87); padding: 20px 40px; border-bottom: 3px solid #00d4ff; }
+        .header h1 { font-size: 24px; }
+        .container { max-width: 1000px; margin: 0 auto; padding: 20px; }
+        
+        .flow { background: #1a1a2e; border-radius: 12px; padding: 20px; margin-bottom: 20px; }
+        .flow-title { font-size: 16px; color: #00d4ff; margin-bottom: 15px; }
+        
+        .steps { display: flex; gap: 10px; margin-bottom: 15px; }
+        .step { flex: 1; background: #252542; border-radius: 10px; padding: 15px; }
+        .step-num { background: #00d4ff; color: #000; width: 24px; height: 24px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-weight: bold; font-size: 12px; margin-right: 8px; }
+        .step-title { font-size: 13px; font-weight: bold; }
+        .step-tasks { font-size: 11px; color: #aaa; margin-top: 8px; }
+        .arrow { display: flex; align-items: center; font-size: 20px; color: #00d4ff; }
+        
+        .docs { display: flex; gap: 8px; padding-top: 10px; border-top: 1px solid #333; }
+        .doc { background: #1a1a2e; padding: 10px; border-radius: 8px; text-align: center; flex: 1; cursor: pointer; }
+        .doc:hover { background: #2a2a4e; }
+        .doc-icon { font-size: 20px; }
+        .doc-name { font-size: 10px; margin-top: 5px; }
+        
+        .section { margin-bottom: 15px; }
+        .section-title { font-size: 14px; margin-bottom: 10px; display: flex; align-items: center; gap: 8px; }
+        
+        .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; }
+        .card { background: #1a1a2e; border-radius: 10px; padding: 15px; cursor: pointer; border: 2px solid transparent; }
+        .card:hover { border-color: #00d4ff; }
+        .card-icon { font-size: 24px; }
+        .card-title { font-size: 12px; font-weight: bold; color: #00d4ff; margin: 8px 0 5px; }
+        .card-desc { font-size: 10px; color: #aaa; }
+        .tag { display: inline-block; padding: 2px 8px; border-radius: 8px; font-size: 9px; margin-top: 8px; }
+        .tag-inv { background: #6b2d5c; }
+        .tag-comite { background: #ffc107; color: #000; }
+        .tag-arc { background: #1e3a5f; }
+        
+        .info { background: #252542; padding: 15px; border-radius: 10px; margin-bottom: 15px; font-size: 12px; }
+        .info-title { color: #00d4ff; margin-bottom: 8px; font-weight: bold; }
+        
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🤖 IA Adoption Framework</h1>
+    </div>
+    
+    <div class="container">
+        
+        <!-- FLUJO PRINCIPAL -->
+        <div class="flow">
+            <div class="flow-title">🔄 Flujo Completo</div>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-title"><span class="step-num">1</span>🔬 INVESTIGACIÓN</div>
+                    <div class="step-tasks">
+                        <li>Identifica problema</li>
+                        <li>Demo/POC</li>
+                        <li>ROI estimado</li>
+                    </div>
+                </div>
+                <div class="arrow">→</div>
+                <div class="step">
+                    <div class="step-title"><span class="step-num">2</span>⚖️ COMITÉ IA</div>
+                    <div class="step-tasks">
+                        <li>Revisa documentos</li>
+                        <li>Aprueba</li>
+                        <li>Prioriza</li>
+                    </div>
+                </div>
+                <div class="arrow">→</div>
+                <div class="step">
+                    <div class="step-title"><span class="step-num">3</span>🏗️ ARQUITECTURA</div>
+                    <div class="step-tasks">
+                        <li>Recibe aprobación</li>
+                        <li>Plan adopción</li>
+                        <li>Rollout</li>
+                    </div>
+                </div>
+                <div class="arrow">→</div>
+                <div class="step">
+                    <div class="step-title"><span class="step-num">4</span>🚀 IMPLEMENTACIÓN</div>
+                    <div class="step-tasks">
+                        <li>Ejecuta</li>
+                        <li>Mide ROI real</li>
+                        <li>Escala</li>
+                    </div>
+                </div>
+            </div>
+            <div class="docs">
+                <div class="doc" onclick="location.href='artefactos/solicitud-input.html'">
+                    <div class="doc-icon">📝</div>
+                    <div class="doc-name">1. Input</div>
+                </div>
+                <div class="doc-arrow" style="display:flex;align-items:center;color:#00d4ff;">→</div>
+                <div class="doc" onclick="location.href='artefactos/resultados-poc.html'">
+                    <div class="doc-icon">📊</div>
+                    <div class="doc-name">2. Resultados POC</div>
+                </div>
+                <div class="doc-arrow" style="display:flex;align-items:center;color:#00d4ff;">→</div>
+                <div class="doc" onclick="location.href='artefactos/aprobacion-comite.html'">
+                    <div class="doc-icon">⚖️</div>
+                    <div class="doc-name">3. Aprobación</div>
+                </div>
+                <div class="doc-arrow" style="display:flex;align-items:center;color:#00d4ff;">→</div>
+                <div class="doc" onclick="location.href='artefactos/plan-implementacion.html'">
+                    <div class="doc-icon">📅</div>
+                    <div class="doc-name">4. Plan</div>
+                </div>
+                <div class="doc-arrow" style="display:flex;align-items:center;color:#00d4ff;">→</div>
+                <div class="doc" onclick="location.href='artefactos/resultado-piloto.html'">
+                    <div class="doc-icon">📈</div>
+                    <div class="doc-name">5. Resultados</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- INVESTIGACIÓN -->
+        <div class="section">
+            <div class="section-title">🔬 <span style="color:#c77dff;">INVESTIGACIÓN</span></div>
+            <div class="info">
+                <div class="info-title">Documentos que entrega:</div>
+                1. INPUT - Problema, área, inversión, ROI estimado<br>
+                2. RESULTADOS POC - Resultados demo, ROI ajustado
+            </div>
+            <div class="cards">
+                <div class="card" onclick="location.href='artefactos/solicitud-input.html'">
+                    <div class="card-icon">📝</div>
+                    <div class="card-title">INPUT</div>
+                    <div class="card-desc">Problema, área afectada, inversión, ROI estimado</div>
+                    <span class="tag tag-inv">ENVÍA 1</span>
+                </div>
+                <div class="card" onclick="location.href='artefactos/resultados-poc.html'">
+                    <div class="card-icon">📊</div>
+                    <div class="card-title">RESULTADOS POC</div>
+                    <div class="card-desc">Resultados demo, ROI ajustado</div>
+                    <span class="tag tag-inv">ENVÍA 2</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- COMITÉ IA -->
+        <div class="section">
+            <div class="section-title">⚖️ <span style="color:#ffc107;">COMITÉ IA</span></div>
+            <div class="info">
+                <div class="info-title">Recibe y aprueba:</div>
+                Recibe INPUT + RESULTADOS POC<br>
+                Aprueba formal con firmas
+            </div>
+            <div class="cards">
+                <div class="card" onclick="location.href='artefactos/aprobacion-comite.html'">
+                    <div class="card-icon">⚖️</div>
+                    <div class="card-title">APROBACIÓN</div>
+                    <div class="card-desc">Aprueba formalmente</div>
+                    <span class="tag tag-comite">APRUEBA</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- ARQUITECTURA -->
+        <div class="section">
+            <div class="section-title">🏗️ <span style="color:#00d4ff;">ARQUITECTURA</span></div>
+            <div class="info">
+                <div class="info-title">Recibe documento aprobado y crea plan:</div>
+                Con la aprobación del Comité, crea Plan de Adopción y Rollout
+            </div>
+            <div class="cards">
+                <div class="card" onclick="location.href='artefactos/asignacion-equipo.html'">
+                    <div class="card-icon">👥</div>
+                    <div class="card-title">ASIGNACIÓN</div>
+                    <div class="card-desc">Arquitecto y equipo</div>
+                </div>
+                <div class="card" onclick="location.href='artefactos/plan-implementacion.html'">
+                    <div class="card-icon">📅</div>
+                    <div class="card-title">PLAN ADOPCIÓN</div>
+                    <div class="card-desc">Timeline, hitos, recursos</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- IMPLEMENTACIÓN -->
+        <div class="section">
+            <div class="section-title">🚀 <span style="color:#28a745;">IMPLEMENTACIÓN</span></div>
+            <div class="info">
+                <div class="info-title">Ejecuta y mide:</div>
+                Piloto, rollout, medir ROI real vs esperado
+            </div>
+            <div class="cards">
+                <div class="card" onclick="location.href='artefactos/champion-nomination.html'">
+                    <div class="card-icon">⭐</div>
+                    <div class="card-title">CHAMPIONS</div>
+                </div>
+                <div class="card" onclick="location.href='artefactos/weekly-report-template.html'">
+                    <div class="card-icon">📊</div>
+                    <div class="card-title">SEGUIMIENTO</div>
+                </div>
+                <div class="card" onclick="location.href='artefactos/resultado-piloto.html'">
+                    <div class="card-icon">📈</div>
+                    <div class="card-title">RESULTADOS</div>
+                    <div class="card-desc">ROI real vs esperado</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- NOTA DE DESCARGA -->
+        <div style="background: #ffc107; color: #000; padding: 20px; border-radius: 10px; margin-top: 20px; font-size: 13px; text-align: center;">
+            <div style="font-size: 18px; margin-bottom: 10px;">📥 <strong>Cómo descargar documentos a Word</strong></div>
+            1. Haz clic en el documento que necesitas<br>
+            2. En el navegador: <strong>Ctrl + A</strong> (seleccionar todo) → <strong>Ctrl + C</strong> (copiar)<br>
+            3. Abre Word: <strong>Ctrl + V</strong> (pegar)<br>
+            4. Guarda como <strong>.docx</strong>
+        </div>
+        
+    </div>
+</body>
+</html>

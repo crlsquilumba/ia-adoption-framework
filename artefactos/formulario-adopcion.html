@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FORMULARIO ADOPCIÓN IA - Práctico</title>
+    <style>
+        body { font-family: 'Calibri', Arial, sans-serif; font-size: 11pt; line-height: 1.5; max-width: 800px; margin: 0 auto; padding: 40px; color: #000; background: #fff; }
+        h1 { font-size: 20pt; color: #1a237e; border-bottom: 2px solid #1a237e; padding-bottom: 8px; margin-bottom: 20px; }
+        h2 { font-size: 13pt; color: #283593; margin-top: 20px; margin-bottom: 10px; border-bottom: 1px solid #ddd; padding-bottom: 5px; }
+        .field { margin-bottom: 15px; }
+        .field label { display: block; font-weight: bold; margin-bottom: 5px; color: #1a237e; }
+        .field input, .field textarea { width: 100%; padding: 8px; border: 1px solid #999; border-radius: 4px; font-size: 11pt; }
+        .field textarea { height: 60px; resize: vertical; }
+        .field-small input { width: 150px; }
+        table { width: 100%; border-collapse: collapse; margin: 15px 0; }
+        th, td { border: 1px solid #666; padding: 8px; text-align: left; font-size: 10pt; }
+        th { background-color: #1a237e; color: white; }
+        .section { background: #f5f5f5; padding: 15px; border-radius: 8px; margin: 15px 0; }
+        .money { font-size: 16pt; font-weight: bold; color: #28a745; }
+        .checklist { list-style: none; padding: 0; }
+        .checklist li { padding: 8px 0; border-bottom: 1px solid #eee; }
+        .checklist input { margin-right: 10px; }
+        .info { background: #e3f2fd; padding: 10px; border-radius: 5px; font-size: 10pt; margin-bottom: 15px; }
+        .warning { background: #fff3cd; padding: 10px; border-radius: 5px; font-size: 10pt; }
+    </style>
+</head>
+<body>
+
+<h1>FORMULARIO DE ADOPCIÓN IA</h1>
+
+<div class="info">
+    <strong>Objetivo:</strong> Este formulario sirve para que cualquier área solicite adoptar herramientas de IA. 
+    Debe ser llenado por el líder del área que tiene el dolor, con apoyo del área de Investigación.
+</div>
+
+<!-- DATOS BÁSICOS -->
+<h2>1. DATOS BÁSICOS</h2>
+
+<div class="field">
+    <label>Área/Equipo solicitante:</label>
+    <input type="text" placeholder="Ej: Staff Augmentation Java">
+</div>
+
+<div class="field">
+    <label>Líder del equipo (nombre y cargo):</label>
+    <input type="text" placeholder="Nombre y cargo">
+</div>
+
+<div class="field">
+    <label>¿Cuántas personas usan esto?</label>
+    <input type="text" placeholder="Número de personas">
+</div>
+
+<!-- EL DOLOR -->
+<h2>2. EL DOLOR (¿Por qué necesitan esto?)</h2>
+
+<div class="field">
+    <label>Problema específico que tienen:</label>
+    <textarea placeholder="Ej: Code review nos toma 8 hrs/semana y bloquea otros trabajos"></textarea>
+</div>
+
+<div class="field">
+    <label>¿Qué proceso específico mejora? (No "productividad", sino "code review", "crear tests", etc):</label>
+    <input type="text" placeholder="Proceso específico">
+</div>
+
+<div class="field">
+    <label>¿Cuánto les cuesta este problema al año? ($)</label>
+    <input type="text" placeholder="Ej: $57,600/año">
+</div>
+
+<!-- EVIDENCIA -->
+<h2>3. EVIDENCIA</h2>
+
+<div class="field">
+    <label>Último proyecto donde vieron este problema:</label>
+    <input type="text" placeholder="Nombre del proyecto">
+</div>
+
+<div class="field">
+    <label>¿Cuántas horas/mes gastan en esto?</label>
+    <input type="text" placeholder="Ej: 80 horas/mes">
+</div>
+
+<div class="field">
+    <label>¿Cuántos bugs/bloqueos causou esto el último mes?</label>
+    <input type="text" placeholder="Número">
+</div>
+
+<!-- SOLUCIÓN PROPUESTA -->
+<h2>4. SOLUCIÓN PROPUESTA</h2>
+
+<div class="field">
+    <label>¿Qué herramienta proponen?</label>
+    <input type="text" placeholder="Copilot / Claude Code / Ambas">
+</div>
+
+<div class="field">
+    <label>¿Cuántas licencias necesitan?</label>
+    <input type="text" placeholder="Número de licencias">
+</div>
+
+<div class="field">
+    <label>¿Para qué la usarían? (casos de uso)</label>
+    <textarea placeholder="Ej: Autocompletar código, crear tests, code review"></textarea>
+</div>
+
+<!-- COSTO -->
+<h2>5. COSTO ESTIMADO</h2>
+
+<div class="section">
+    <div class="field">
+        <label>Licencias (por año):</label>
+        <input type="text" placeholder="$">
+    </div>
+    <div class="field">
+        <label>Formación estimada:</label>
+        <input type="text" placeholder="$">
+    </div>
+    <div class="field">
+        <label>Otros costos:</label>
+        <input type="text" placeholder="$">
+    </div>
+    <div class="field">
+        <label><strong>TOTAL INVERSIÓN AÑO 1:</strong></label>
+        <input type="text" placeholder="$">
+    </div>
+</div>
+
+<!-- BENEFICIO -->
+<h2>6. BENEFICIO ESPERADO</h2>
+
+<div class="section">
+    <div class="field">
+        <label>¿Cuánto ahorran al año si esto funciona? ($):</label>
+        <input type="text" placeholder="$">
+    </div>
+    <div class="field">
+        <label>¿En qué mejora medible? (% o tiempo):</label>
+        <input type="text" placeholder="Ej: 50% menos tiempo en code review">
+    </div>
+</div>
+
+<!-- ROI -->
+<h2>7. ROI (自动計算)</h2>
+
+<div class="section" style="background: #d4edda;">
+    <div class="field">
+        <label>Fórmula: (Beneficio - Inversión) / Inversión × 100</label>
+        <div class="money">ROI: ____________ %</div>
+    </div>
+</div>
+
+<div class="warning">
+    <strong>Regla:</strong> Si ROI < 50% → No proceed
+</div>
+
+<!-- CHECKLIST -->
+<h2>8. CHECKLIST</h2>
+
+<ul class="checklist">
+    <li><input type="checkbox">Tengo datos reales (no estimaciones)</li>
+    <li><input type="checkbox">Tengo el costo del problema ($/año)</li>
+    <li><input type="checkbox">Tengo evidencia del último proyecto</li>
+    <li><input type="checkbox">Mi equipo quiere usar esto</li>
+    <li><input type="checkbox">Mi manager está de acuerdo</li>
+</ul>
+
+<!-- FIRMAS -->
+<h2>9. FIRMAS</h2>
+
+<table>
+    <tr>
+        <th>Rol</th>
+        <th>Nombre</th>
+        <th>Fecha</th>
+        <th>Firma</th>
+    </tr>
+    <tr>
+        <td>Líder Área</td>
+        <td></td>
+        <td></td>
+        <td></td>
+    </tr>
+    <tr>
+        <td>Investigación</td>
+        <td></td>
+        <td></td>
+        <td></td>
+    </tr>
+    <tr>
+        <td>Arquitectura</td>
+        <td></td>
+        <td></td>
+        <td></td>
+    </tr>
+</table>
+
+<div class="section" style="background: #f8d7da; margin-top: 20px;">
+    <strong>DECISIÓN:</strong><br>
+    ☐ APROBAR - Proceder con piloto<br>
+    ☐ RECHAZAR - No hay caso de negocio<br>
+    ☐ MÁS DATOS - Falta información
+</div>
+
+</body>
+</html>

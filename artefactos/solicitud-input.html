@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>SOLICITUD INPUT - Investigación</title>
+    <style>
+        body { font-family: Arial; font-size: 11pt; max-width: 700px; margin: 0 auto; padding: 30px; color: #000; background: #fff; }
+        h1 { font-size: 16pt; color: #1a237e; border-bottom: 2px solid #1a237e; padding-bottom: 8px; }
+        h2 { font-size: 12pt; color: #283593; margin-top: 18px; border-bottom: 1px solid #ddd; padding-bottom: 4px; }
+        .field { margin-bottom: 10px; }
+        .field label { display: block; font-weight: bold; margin-bottom: 3px; font-size: 10pt; }
+        .field input, .field select, .field textarea { width: 100%; padding: 6px; border: 1px solid #666; border-radius: 4px; font-size: 10pt; }
+        table { width: 100%; border-collapse: collapse; margin: 10px 0; }
+        th, td { border: 1px solid #666; padding: 8px; text-align: left; font-size: 10pt; }
+        th { background: #1a237e; color: white; }
+        .section { background: #f5f5f5; padding: 12px; border-radius: 6px; margin: 12px 0; }
+        .info { background: #e3f2fd; padding: 10px; border-radius: 5px; font-size: 10pt; }
+        .money { font-size: 16pt; font-weight: bold; color: #28a745; }
+    </style>
+</head>
+<body>
+
+<h1>SOLICITUD INPUT - Investigación</h1>
+
+<div class="info">
+    Documento inicial de Investigación. Problema identificado, área afectada, inversión estimada, ROI estimado.
+</div>
+
+<div style="background: #ffc107; color: #000; padding: 10px; border-radius: 5px; margin-bottom: 15px; font-size: 10pt;">
+    <strong>📥 Para descargar a Word:</strong> Abre este archivo en tu navegador, selecciona todo (Ctrl+A), copia (Ctrl+C), pega en Word (Ctrl+V) y guarda como .docx
+</div>
+
+<!-- PROBLEMA -->
+<h2>1. PROBLEMA IDENTIFICADO</h2>
+
+<div class="field">
+    <label>Problema que se está atacando:</label>
+    <textarea rows="2"></textarea>
+</div>
+
+<div class="field">
+    <label>Área afectada:</label>
+    <input type="text">
+</div>
+
+<div class="field">
+    <label>¿Cuántas personas afectadas?</label>
+    <input type="text">
+</div>
+
+<!-- EVIDENCIA -->
+<h2>2. EVIDENCIA</h2>
+
+<div class="field">
+    <label>Proyectos donde se identificó el problema:</label>
+    <textarea rows="2"></textarea>
+</div>
+
+<div class="field">
+    <label>Impacto actual (horas/mes perdidas):</label>
+    <input type="text">
+</div>
+
+<!-- SOLUCIÓN -->
+<h2>3. SOLUCIÓN PROPUESTA</h2>
+
+<div class="field">
+    <label>Herramienta(s) evaluada(s):</label>
+    <select>
+        <option>GitHub Copilot</option>
+        <option>Claude Code</option>
+        <option>Ambas</option>
+    </select>
+</div>
+
+<div class="field">
+    <label>Casos de uso planeados:</label>
+    <textarea rows="2"></textarea>
+</div>
+
+<!-- INVERSIÓN -->
+<h2>4. INVERSIÓN ESTIMADA</h2>
+
+<div class="section">
+    <div class="field">
+        <label>Licencias (año 1):</label>
+        <input type="text" placeholder="$">
+    </div>
+    <div class="field">
+        <label>Formación:</label>
+        <input type="text" placeholder="$">
+    </div>
+    <div class="field">
+        <label>Otros:</label>
+        <input type="text" placeholder="$">
+    </div>
+    <div class="field">
+        <label><strong>TOTAL INVERSIÓN:</strong></label>
+        <div class="money">$_________</div>
+    </div>
+</div>
+
+<!-- ROI ESTIMADO -->
+<h2>5. ROI ESTIMADO</h2>
+
+<div class="section">
+    <div class="field">
+        <label>Ahorro estimado (año 1):</label>
+        <input type="text" placeholder="$">
+    </div>
+    <div class="field">
+        <label>ROI (%):</label>
+        <div class="money">_____%</div>
+    </div>
+</div>
+
+<!-- FIRMAS -->
+<h2>6. FIRMAS</h2>
+
+<table>
+    <tr>
+        <th>Rol</th>
+        <th>Nombre</th>
+        <th>Fecha</th>
+        <th>Firma</th>
+    </tr>
+    <tr>
+        <td>Investigación</td>
+        <td></td>
+        <td></td>
+        <td></td>
+    </tr>
+</table>
+
+</body>
+</html>

@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IA Adoption Framework - Workflow Investigación → Arquitectura</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            min-height: 100vh;
+            color: #fff;
+        }
+        
+        .header {
+            background: rgba(0,0,0,0.3);
+            padding: 20px 40px;
+            border-bottom: 2px solid #4a5f7f;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .header h1 {
+            font-size: 24px;
+            color: #00d4ff;
+        }
+        
+        .header .badge {
+            background: #4a5f7f;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 12px;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 30px;
+        }
+        
+        .workflow {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 40px;
+            position: relative;
+        }
+        
+        .workflow::before {
+            content: '';
+            position: absolute;
+            top: 40px;
+            left: 15%;
+            right: 15%;
+            height: 4px;
+            background: #4a5f7f;
+            z-index: 0;
+        }
+        
+        .phase {
+            flex: 1;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .phase-circle {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: #2d3a5c;
+            margin: 0 auto 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            border: 4px solid #4a5f7f;
+            transition: all 0.3s;
+        }
+        
+        .phase.active .phase-circle {
+            background: #00d4ff;
+            border-color: #00d4ff;
+            box-shadow: 0 0 30px rgba(0,212,255,0.5);
+        }
+        
+        .phase.completed .phase-circle {
+            background: #28a745;
+            border-color: #28a745;
+        }
+        
+        .phase-title {
+            font-size: 14px;
+            font-weight: bold;
+            color: #aaa;
+        }
+        
+        .phase.active .phase-title {
+            color: #00d4ff;
+        }
+        
+        .phase-status {
+            font-size: 11px;
+            color: #666;
+            margin-top: 5px;
+        }
+        
+        .dashboard {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+        
+        .card {
+            background: rgba(255,255,255,0.05);
+            border-radius: 15px;
+            padding: 25px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        .card-title {
+            font-size: 18px;
+            font-weight: bold;
+            color: #00d4ff;
+        }
+        
+        .card-badge {
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 11px;
+            font-weight: bold;
+        }
+        
+        .badge-pending {
+            background: #ffc107;
+            color: #000;
+        }
+        
+        .badge-progress {
+            background: #17a2b8;
+            color: #fff;
+        }
+        
+        .badge-completed {
+            background: #28a745;
+            color: #fff;
+        }
+        
+        .badge-rejected {
+            background: #dc3545;
+            color: #fff;
+        }
+        
+        .task-list {
+            list-style: none;
+        }
+        
+        .task-item {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            background: rgba(0,0,0,0.2);
+            border-radius: 10px;
+            margin-bottom: 10px;
+            transition: all 0.3s;
+        }
+        
+        .task-item:hover {
+            background: rgba(0,0,0,0.4);
+        }
+        
+        .task-checkbox {
+            width: 24px;
+            height: 24px;
+            border: 2px solid #4a5f7f;
+            border-radius: 50%;
+            margin-right: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .task-checkbox.checked {
+            background: #28a745;
+            border-color: #28a745;
+        }
+        
+        .task-checkbox.checked::after {
+            content: '✓';
+            color: white;
+            font-size: 14px;
+        }
+        
+        .task-content {
+            flex: 1;
+        }
+        
+        .task-name {
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+        
+        .task-desc {
+            font-size: 12px;
+            color: #888;
+        }
+        
+        .task-file {
+            font-size: 11px;
+            color: #00d4ff;
+            margin-top: 5px;
+        }
+        
+        .task-actions {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .btn {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+        
+        .btn-upload {
+            background: #17a2b8;
+            color: white;
+        }
+        
+        .btn-view {
+            background: #6c757d;
+            color: white;
+        }
+        
+        .btn-approve {
+            background: #28a745;
+            color: white;
+        }
+        
+        .btn-reject {
+            background: #dc3545;
+            color: white;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+        
+        .timeline {
+            margin-top: 20px;
+        }
+        
+        .timeline-item {
+            display: flex;
+            margin-bottom: 15px;
+        }
+        
+        .timeline-date {
+            width: 80px;
+            font-size: 11px;
+            color: #666;
+            text-align: right;
+            padding-right: 15px;
+        }
+        
+        .timeline-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #4a5f7f;
+            margin-top: 4px;
+            margin-right: 15px;
+        }
+        
+        .timeline-content {
+            flex: 1;
+        }
+        
+        .timeline-title {
+            font-size: 13px;
+            margin-bottom: 3px;
+        }
+        
+        .timeline-desc {
+            font-size: 11px;
+            color: #666;
+        }
+        
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+        
+        .metric-box {
+            background: rgba(0,0,0,0.3);
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+        }
+        
+        .metric-value {
+            font-size: 28px;
+            font-weight: bold;
+            color: #00d4ff;
+        }
+        
+        .metric-label {
+            font-size: 11px;
+            color: #666;
+            margin-top: 5px;
+        }
+        
+        .full-width {
+            grid-column: 1 / -1;
+        }
+        
+        .approval-section {
+            background: rgba(0,0,0,0.3);
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+        
+        .approval-title {
+            font-size: 14px;
+            margin-bottom: 15px;
+            color: #aaa;
+        }
+        
+        .approval-buttons {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .approval-buttons .btn {
+            flex: 1;
+            padding: 12px;
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 40px;
+            color: #666;
+        }
+        
+        .empty-state-icon {
+            font-size: 48px;
+            margin-bottom: 15px;
+        }
+        
+        .comment-box {
+            background: rgba(0,0,0,0.3);
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 15px;
+        }
+        
+        .comment-title {
+            font-size: 12px;
+            color: #aaa;
+            margin-bottom: 10px;
+        }
+        
+        .comment-text {
+            font-size: 13px;
+            color: #fff;
+            font-style: italic;
+        }
+        
+        @media (max-width: 1200px) {
+            .dashboard {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🤖 IA Adoption Framework</h1>
+        <div class="badge">Workflow: Investigación → Arquitectura → Adopción</div>
+    </div>
+    
+    <div class="container">
+        <!-- Workflow Progress -->
+        <div class="workflow">
+            <div class="phase completed">
+                <div class="phase-circle">1</div>
+                <div class="phase-title">Investigación</div>
+                <div class="phase-status">Documentos/listo</div>
+            </div>
+            <div class="phase active">
+                <div class="phase-circle">2</div>
+                <div class="phase-title">Revisión</div>
+                <div class="phase-status">En progreso</div>
+            </div>
+            <div class="phase">
+                <div class="phase-circle">3</div>
+                <div class="phase-title">Planificación</div>
+                <div class="phase-status">Pendiente</div>
+            </div>
+            <div class="phase">
+                <div class="phase-circle">4</div>
+                <div class="phase-title">Ejecución</div>
+                <div class="phase-status">Pendiente</div>
+            </div>
+        </div>
+        
+        <div class="dashboard">
+            <!-- Investigación - Entregables -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title">📋 Investigación - Entregables</div>
+                    <div class="card-badge badge-completed">Completado</div>
+                </div>
+                
+                <ul class="task-list">
+                    <li class="task-item">
+                        <div class="task-checkbox checked"></div>
+                        <div class="task-content">
+                            <div class="task-name">INTAKE - Identificación de Oportunidad</div>
+                            <div class="task-desc">Documento con área, proceso, dolor, costo</div>
+                            <div class="task-file">📄 intake-dolores.pdf</div>
+                        </div>
+                        <div class="task-actions">
+                            <button class="btn btn-view">Ver</button>
+                        </div>
+                    </li>
+                    <li class="task-item">
+                        <div class="task-checkbox checked"></div>
+                        <div class="task-content">
+                            <div class="task-name">Baseline - Métricas Actuales</div>
+                            <div class="task-desc">Datos de productividad, calidad, costos</div>
+                            <div class="task-file">📄 baseline-medicion.pdf</div>
+                        </div>
+                        <div class="task-actions">
+                            <button class="btn btn-view">Ver</button>
+                        </div>
+                    </li>
+                    <li class="task-item">
+                        <div class="task-checkbox checked"></div>
+                        <div class="task-content">
+                            <div class="task-name">Análisis ROI Preliminar</div>
+                            <div class="task-desc">Costo del dolor vs inversión IA</div>
+                            <div class="task-file">📄 roi-analisis.xlsx</div>
+                        </div>
+                        <div class="task-actions">
+                            <button class="btn btn-view">Ver</button>
+                        </div>
+                    </li>
+                </ul>
+                
+                <div class="comment-box">
+                    <div class="comment-title">📝 Comentario del Investigador:</div>
+                    <div class="comment-text">"Equipo Staff Augmentation Java tiene dolor cuantificado: $117,600/año en code review lento, bugs, y boilerplate. ROI proyectado: 2,016%. Se recomienda piloto con 8-10 devs."</div>
+                </div>
+            </div>
+            
+            <!-- Arquitectura - Revisión -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title">🔍 Arquitectura - Revisión</div>
+                    <div class="card-badge badge-progress">En Revisión</div>
+                </div>
+                
+                <div class="approval-section">
+                    <div class="approval-title">Estado: Revisando documentación de Investigación</div>
+                    <div class="metrics-grid">
+                        <div class="metric-box">
+                            <div class="metric-value">$117.6K</div>
+                            <div class="metric-label">Dolor Anual</div>
+                        </div>
+                        <div class="metric-box">
+                            <div class="metric-value">2,016%</div>
+                            <div class="metric-label">ROI Proyectado</div>
+                        </div>
+                        <div class="metric-box">
+                            <div class="metric-value">8-10</div>
+                            <div class="metric-label">Usuarios Piloto</div>
+                        </div>
+                        <div class="metric-box">
+                            <div class="metric-value">$1,860</div>
+                            <div class="metric-label">Inversión Año 1</div>
+                        </div>
+                    </div>
+                    
+                    <div class="approval-buttons">
+                        <button class="btn btn-approve" onclick="aprobar()">✅ Aprobar y Generar Plan</button>
+                        <button class="btn btn-reject" onclick="rechazar()">❌ Solicitar Correcciones</button>
+                    </div>
+                </div>
+                
+                <div class="comment-box">
+                    <div class="comment-title">📝 Feedback de Arquitectura:</div>
+                    <div class="comment-text">"Datos claros y bien presentados. Falta detalle de métricas de calidad específicas. Solicitar: % código duplicado por proyecto, tiempo exacto en code review."</div>
+                </div>
+            </div>
+            
+            <!-- Timeline -->
+            <div class="card full-width">
+                <div class="card-header">
+                    <div class="card-title">📅 Timeline - Adopción IA</div>
+                </div>
+                
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-date">Sem 1</div>
+                        <div class="timeline-dot" style="background: #28a745;"></div>
+                        <div class="timeline-content">
+                            <div class="timeline-title">Investigación completa intake y baseline</div>
+                            <div class="timeline-desc"> investigación documenta dolorEquipo, proceso y métricas</div>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-date">Sem 2</div>
+                        <div class="timeline-dot" style="background: #17a2b8;"></div>
+                        <div class="timeline-content">
+                            <div class="timeline-title">Arquitectura revisa y aprueba</div>
+                            <div class="timeline-desc">Review de documentos, approve/reject con feedback</div>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-date">Sem 3-4</div>
+                        <div class="timeline-dot" style="background: #ffc107;"></div>
+                        <div class="timeline-content">
+                            <div class="timeline-title">Planificación detallada (Arquitectura)</div>
+                            <div class="timeline-desc">Setup licencias, selección champions, formación</div>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-date">Sem 5-10</div>
+                        <div class="timeline-dot" style="background: #6c757d;"></div>
+                        <div class="timeline-content">
+                            <div class="timeline-title">Piloto (8-10 developers)</div>
+                            <div class="timeline-desc">Uso real, medición de métricas, ajustes</div>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-date">Sem 11-12</div>
+                        <div class="timeline-dot" style="background: #6c757d;"></div>
+                        <div class="timeline-content">
+                            <div class="timeline-title">Evaluación piloto y decisión de escala</div>
+                            <div class="timeline-desc">Métricas reales vs targets, go/no-go</div>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-date">Sem 13+</div>
+                        <div class="timeline-dot" style="background: #6c757d;"></div>
+                        <div class="timeline-content">
+                            <div class="timeline-title">Escalar a más equipos</div>
+                            <div class="timeline-desc">Si piloto exitoso, expandir a otros equipos</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Próximos Pasos (se habilita tras aprobación) -->
+            <div class="card full-width" id="plan-section" style="display: none;">
+                <div class="card-header">
+                    <div class="card-title">📋 Plan de Adopción - Generado por Arquitectura</div>
+                    <div class="card-badge badge-pending">Borrador</div>
+                </div>
+                
+                <div class="metrics-grid">
+                    <div class="metric-box">
+                        <div class="metric-value">10</div>
+                        <div class="metric-label">Licencias Copilot</div>
+                    </div>
+                    <div class="metric-box">
+                        <div class="metric-value">$1,200</div>
+                        <div class="metric-label">Costo Anual Licencias</div>
+                    </div>
+                    <div class="metric-box">
+                        <div class="metric-value">3</div>
+                        <div class="metric-label">AI Champions</div>
+                    </div>
+                    <div class="metric-box">
+                        <div class="metric-value">8 hrs</div>
+                        <div class="metric-label">Formación por Dev</div>
+                    </div>
+                </div>
+                
+                <div class="timeline" style="margin-top: 25px;">
+                    <div class="timeline-item">
+                        <div class="timeline-date">Sem 3</div>
+                        <div class="timeline-dot" style="background: #ffc107;"></div>
+                        <div class="timeline-content">
+                            <div class="timeline-title">Setup técnico</div>
+                            <div class="timeline-desc">Activar 10 licencias Copilot Business, configurar GitHub Organization</div>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-date">Sem 4</div>
+                        <div class="timeline-dot" style="background: #ffc107;"></div>
+                        <div class="timeline-content">
+                            <div class="timeline-title">Selección y onboarding champions</div>
+                            <div class="timeline-desc">Seleccionar 3 devs como champions, training de 4hrs</div>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-date">Sem 5</div>
+                        <div class="timeline-dot" style="background: #ffc107;"></div>
+                        <div class="timeline-content">
+                            <div class="timeline-title">Inicio piloto</div>
+                            <div class="timeline-desc">10 devs usan Copilot en proyecto real, daily tracking</div>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-date">Sem 8</div>
+                        <div class="timeline-dot" style="background: #ffc107;"></div>
+                        <div class="timeline-content">
+                            <div class="timeline-title">Mid-pilot review</div>
+                            <div class="timeline-desc">Revisar métricas: adoption rate, acceptance rate, feedback</div>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-date">Sem 10</div>
+                        <div class="timeline-dot" style="background: #ffc107;"></div>
+                        <div class="timeline-content">
+                            <div class="timeline-title">Evaluación final piloto</div>
+                            <div class="timeline-desc">Comparar vs baseline: productivity gain, bug reduction</div>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-date">Sem 12</div>
+                        <div class="timeline-dot" style="background: #ffc107;"></div>
+                        <div class="timeline-content">
+                            <div class="timeline-title">Decisión: Escalar o Descontinuar</div>
+                            <div class="timeline-desc">Si ROI real > 100%: escalar. Si no: ajustar o detener</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class" style="margin-top: 25="approval-buttonspx;">
+                    <button class="btn btn-approve">✅ Aprobar Plan</button>
+                    <button class="btn btn-view">✏️ Editar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        function aprobar() {
+            document.getElementById('plan-section').style.display = 'block';
+            document.getElementById('plan-section').scrollIntoView({behavior: 'smooth'});
+            alert('✅ Aprobado. Ahora Arquitectura genera el Plan de Adopción.');
+        }
+        
+        function rechazar() {
+            alert('❌ Solicitar correcciones. El equipo de investigación debe modificar los documentos.');
+        }
+    </script>
+</body>
+</html>

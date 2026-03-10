@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guía Investigación - Adopción IA</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #0f0f1a;
+            min-height: 100vh;
+            color: #fff;
+        }
+        
+        .header {
+            background: linear-gradient(90deg, #1e3a5f, #2d5a87);
+            padding: 20px 40px;
+            border-bottom: 3px solid #00d4ff;
+        }
+        
+        .header h1 {
+            font-size: 28px;
+            color: #fff;
+        }
+        
+        .header .subtitle {
+            color: #00d4ff;
+            font-size: 14px;
+            margin-top: 5px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 30px;
+        }
+        
+        .section {
+            background: #1a1a2e;
+            border-radius: 15px;
+            margin-bottom: 25px;
+            overflow: hidden;
+        }
+        
+        .section-header {
+            background: #252542;
+            padding: 20px 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+        }
+        
+        .section-header:hover {
+            background: #2d2d4a;
+        }
+        
+        .section-title {
+            font-size: 18px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .section-number {
+            background: #00d4ff;
+            color: #000;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 14px;
+        }
+        
+        .section-status {
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        
+        .status-pending {
+            background: #ffc107;
+            color: #000;
+        }
+        
+        .status-progress {
+            background: #17a2b8;
+            color: #fff;
+        }
+        
+        .status-completed {
+            background: #28a745;
+            color: #fff;
+        }
+        
+        .section-content {
+            padding: 25px;
+            display: none;
+        }
+        
+        .section-content.active {
+            display: block;
+        }
+        
+        .info-box {
+            background: #252542;
+            border-left: 4px solid #00d4ff;
+            padding: 15px 20px;
+            margin-bottom: 20px;
+            border-radius: 0 10px 10px 0;
+        }
+        
+        .info-box.warning {
+            border-left-color: #ffc107;
+        }
+        
+        .info-box.success {
+            border-left-color: #28a745;
+        }
+        
+        .info-box.danger {
+            border-left-color: #dc3545;
+        }
+        
+        .task-list {
+            list-style: none;
+        }
+        
+        .task-item {
+            background: #252542;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+        
+        .task-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        
+        .task-name {
+            font-size: 16px;
+            font-weight: bold;
+            color: #00d4ff;
+        }
+        
+        .task-mandatory {
+            background: #dc3545;
+            color: #fff;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 10px;
+            font-weight: bold;
+        }
+        
+        .task-desc {
+            color: #aaa;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+        
+        .task-example {
+            background: #1a1a2e;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+        }
+        
+        .task-example-title {
+            font-size: 12px;
+            color: #00d4ff;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+        
+        .task-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+        
+        .task-table th, .task-table td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #333;
+        }
+        
+        .task-table th {
+            background: #1e1e35;
+            color: #00d4ff;
+            font-size: 12px;
+        }
+        
+        .task-table td {
+            font-size: 14px;
+        }
+        
+        .task-input {
+            width: 100%;
+            padding: 10px;
+            background: #1a1a2e;
+            border: 1px solid #333;
+            border-radius: 6px;
+            color: #fff;
+            font-size: 14px;
+        }
+        
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+            margin-right: 10px;
+            transition: all 0.3s;
+        }
+        
+        .btn-primary {
+            background: #00d4ff;
+            color: #000;
+        }
+        
+        .btn-secondary {
+            background: #6c757d;
+            color: #fff;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+        
+        .checklist {
+            list-style: none;
+        }
+        
+        .checklist-item {
+            display: flex;
+            align-items: center;
+            padding: 12px;
+            background: #1e1e35;
+            margin-bottom: 8px;
+            border-radius: 8px;
+        }
+        
+        .checklist-box {
+            width: 24px;
+            height: 24px;
+            border: 2px solid #00d4ff;
+            border-radius: 5px;
+            margin-right: 15px;
+            cursor: pointer;
+        }
+        
+        .checklist-text {
+            flex: 1;
+        }
+        
+        .progress-bar {
+            background: #1e1e35;
+            height: 30px;
+            border-radius: 15px;
+            overflow: hidden;
+            margin: 20px 0;
+        }
+        
+        .progress-fill {
+            background: linear-gradient(90deg, #00d4ff, #00ff88);
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: bold;
+            color: #000;
+            transition: width 0.5s;
+        }
+        
+        .example-box {
+            background: #252542;
+            border: 2px dashed #00d4ff;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 15px 0;
+        }
+        
+        .example-title {
+            color: #00d4ff;
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+        
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .card {
+            background: #1e1e35;
+            padding: 20px;
+            border-radius: 10px;
+            border-top: 3px solid #00d4ff;
+        }
+        
+        .card-title {
+            font-size: 14px;
+            color: #00d4ff;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+        
+        .card-value {
+            font-size: 24px;
+            font-weight: bold;
+        }
+        
+        .card-desc {
+            font-size: 12px;
+            color: #888;
+            margin-top: 5px;
+        }
+        
+        .tabs {
+            display: flex;
+            border-bottom: 2px solid #333;
+            margin-bottom: 20px;
+        }
+        
+        .tab {
+            padding: 12px 24px;
+            cursor: pointer;
+            border-bottom: 2px solid transparent;
+            margin-bottom: -2px;
+        }
+        
+        .tab.active {
+            border-bottom-color: #00d4ff;
+            color: #00d4ff;
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        .delivery-section {
+            background: #1e1e35;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+        
+        .delivery-title {
+            color: #00d4ff;
+            font-size: 16px;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+        
+        .delivery-item {
+            display: flex;
+            align-items: center;
+            padding: 12px;
+            background: #252542;
+            margin-bottom: 10px;
+            border-radius: 8px;
+        }
+        
+        .delivery-icon {
+            width: 40px;
+            height: 40px;
+            background: #00d4ff;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            font-size: 18px;
+        }
+        
+        .delivery-info {
+            flex: 1;
+        }
+        
+        .delivery-name {
+            font-weight: bold;
+        }
+        
+        .delivery-desc {
+            font-size: 12px;
+            color: #888;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🔬 Guía: Área de Investigación</h1>
+        <div class="subtitle">Adopción IA - Documentos y Entregables</div>
+    </div>
+    
+    <div class="container">
+        <!-- Progress -->
+        <div class="progress-bar">
+            <div class="progress-fill" style="width: 0%;">0% Completado</div>
+        </div>
+        
+        <!-- SECCIÓN 1: CONTEXTO -->
+        <div class="section">
+            <div class="section-header" onclick="toggleSection(1)">
+                <div class="section-title">
+                    <div class="section-number">1</div>
+                    Identificar Área y Proceso
+                </div>
+                <div class="section-status status-pending" id="status-1">Pendiente</div>
+            </div>
+            <div class="section-content" id="content-1">
+                <div class="info-box">
+                    <strong>Objetivo:</strong> Identificar qué equipo/área tiene dolor y qué proceso específico mejoraría con IA.
+                </div>
+                
+                <div class="task-item">
+                    <div class="task-header">
+                        <div class="task-name">1.1 Seleccionar Área Objetivo</div>
+                        <div class="task-mandatory">OBLIGATORIO</div>
+                    </div>
+                    <div class="task-desc">
+                        ¿Qué equipo o línea de negocio será el piloto?
+                    </div>
+                    <input type="text" class="task-input" placeholder="Ej: Staff Augmentation Java - Equipo Alpha">
+                </div>
+                
+                <div class="task-item">
+                    <div class="task-header">
+                        <div class="task-name">1.2 Identificar Proceso a Mejorar</div>
+                        <div class="task-mandatory">OBLIGATORIO</div>
+                    </div>
+                    <div class="task-desc">
+                        ¿Qué proceso específico quiere mejorar con IA? (No "productividad", sino "code review", "crear tests", etc.)
+                    </div>
+                    
+                    <table class="task-table">
+                        <tr>
+                            <th>Proceso</th>
+                            <th>Descripción</th>
+                            <th>Frecuencia</th>
+                            <th>Quién lo hace</th>
+                        </tr>
+                        <tr>
+                            <td><input type="text" class="task-input" placeholder="Ej: Code Review"></td>
+                            <td><input type="text" class="task-input" placeholder="Revisión de PRs"></td>
+                            <td><input type="text" class="task-input" placeholder="24 PRs/semana"></td>
+                            <td><input type="text" class="task-input" placeholder="Tech lead + seniors"></td>
+                        </tr>
+                        <tr>
+                            <td><input type="text" class="task-input"></td>
+                            <td><input type="text" class="task-input"></td>
+                            <td><input type="text" class="task-input"></td>
+                            <td><input type="text" class="task-input"></td>
+                        </tr>
+                    </table>
+                </div>
+                
+                <div class="task-item">
+                    <div class="task-header">
+                        <div class="task-name">1.3 Cuantificar Personas</div>
+                        <div class="task-mandatory">OBLIGATORIO</div>
+                    </div>
+                    <div class="task-desc">
+                        ¿Cuántas personas se beneficiarían directamente?
+                    </div>
+                    <div class="card-grid">
+                        <div class="card">
+                            <div class="card-title">Desarrolladores</div>
+                            <input type="number" class="task-input" placeholder="0">
+                        </div>
+                        <div class="card">
+                            <div class="card-title">Técnicos/Analistas</div>
+                            <input type="number" class="task-input" placeholder="0">
+                        </div>
+                        <div class="card">
+                            <div class="card-title">Total</div>
+                            <div class="card-value">0</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="example-box">
+                    <div class="example-title">📌 EJEMPLO COMPLETADO:</div>
+                    <p><strong>Área:</strong> Staff Augmentation - Java Team Alpha</p>
+                    <p><strong>Proceso 1:</strong> Code Review | 24 PRs/semana | Tech lead + 3 seniors</p>
+                    <p><strong>Proceso 2:</strong> Unit Tests | 60 tests/semana | 8 developers</p>
+                    <p><strong>Procesos 3:</strong> Documentación | Cada PR | 8 developers</p>
+                    <p><strong>Total personas:</strong> 8 developers + 1 tech lead = 9</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- SECCIÓN 2: DOLOR -->
+        <div class="section">
+            <div class="section-header" onclick="toggleSection(2)">
+                <div class="section-title">
+                    <div class="section-number">2</div>
+                    Cuantificar el Dolor
+                </div>
+                <div class="section-status status-pending" id="status-2">Pendiente</div>
+            </div>
+            <div class="section-content" id="content-2">
+                <div class="info-box warning">
+                    <strong> IMPORTANTE:</strong> Sin dolor cuantificado = no hay caso de adopción. Debe responder: ¿cuánto nos cuesta el problema actual?
+                </div>
+                
+                <div class="task-item">
+                    <div class="task-header">
+                        <div class="task-name">2.1 Identificar Problemas de Negocio</div>
+                        <div class="task-mandatory">OBLIGATORIO</div>
+                    </div>
+                    <div class="task-desc">
+                        ¿Qué problemas tiene el equipo actualmente? ¿Cuánto nos cuestan?
+                    </div>
+                    
+                    <table class="task-table">
+                        <tr>
+                            <th>Problema</th>
+                            <th>Qué pasa</th>
+                            <th>Costo/año</th>
+                            <th>Cómo afecta al cliente</th>
+                        </tr>
+                        <tr>
+                            <td><input type="text" class="task-input" placeholder="Ej: Code reviews lentos"></td>
+                            <td><input type="text" class="task-input" placeholder="Tech lead pasa 8hrs/semana"></td>
+                            <td><input type="text" class="task-input" placeholder="$57,600/año"></td>
+                            <td><input type="text" class="task-input" placeholder="Retrasos en entrega"></td>
+                        </tr>
+                        <tr>
+                            <td><input type="text" class="task-input"></td>
+                            <td><input type="text" class="task-input"></td>
+                            <td><input type="text" class="task-input"></td>
+                            <td><input type="text" class="task-input"></td>
+                        </tr>
+                        <tr>
+                            <td><input type="text" class="task-input"></td>
+                            <td><input type="text" class="task-input"></td>
+                            <td><input type="text" class="task-input"></td>
+                            <td><input type="text" class="task-input"></td>
+                        </tr>
+                    </table>
+                </div>
+                
+                <div class="task-item">
+                    <div class="task-header">
+                        <div class="task-name">2.2 Costos Totales del Equipo</div>
+                        <div class="task-mandatory">OBLIGATORIO</div>
+                    </div>
+                    <div class="task-desc">
+                        ¿Cuánto gastamos mensuales en el equipo? (Incluir todo)
+                    </div>
+                    
+                    <table class="task-table">
+                        <tr>
+                            <th>Concepto</th>
+                            <th>Costo/mes</th>
+                            <th>Costo/año</th>
+                            <th>Notas</th>
+                        </tr>
+                        <tr>
+                            <td>Salarios (loaded)</td>
+                            <td><input type="text" class="task-input" placeholder="$32,000"></td>
+                            <td><input type="text" class="task-input" placeholder="$384,000"></td>
+                            <td>8 devs × $4,000</td>
+                        </tr>
+                        <tr>
+                            <td>Herramientas</td>
+                            <td><input type="text" class="task-input"></td>
+                            <td><input type="text" class="task-input"></td>
+                            <td>Jira, GitHub, etc</td>
+                        </tr>
+                        <tr>
+                            <td>Bug fixing</td>
+                            <td><input type="text" class="task-input"></td>
+                            <td><input type="text" class="task-input"></td>
+                            <td></td>
+                        </tr>
+                        <tr>
+                            <td>Rework</td>
+                            <td><input type="text" class="task-input"></td>
+                            <td><input type="text" class="task-input"></td>
+                            <td></td>
+                        </tr>
+                    </table>
+                </div>
+                
+                <div class="example-box">
+                    <div class="example-title">📌 EJEMPLO COMPLETADO:</div>
+                    <p><strong>Problema 1:</strong> Code reviews tardan 8hrs/semana → $57,600/año</p>
+                    <p><strong>Problema 2:</strong> 12 bugs en prod/release → $24,000/año en fixes</p>
+                    <p><strong>Problema 3:</strong> 18% código duplicado → $36,000/año en rework</p>
+                    <p><strong>TOTAL DOLOR:</strong> $117,600/año</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- SECCIÓN 3: MÉTRICAS -->
+        <div class="section">
+            <div class="section-header" onclick="toggleSection(3)">
+                <div class="section-title">
+                    <div class="section-number">3</div>
+                    Definir Métricas de Éxito
+                </div>
+                <div class="section-status status-pending" id="status-3">Pendiente</div>
+            </div>
+            <div class="section-content" id="content-3">
+                <div class="info-box">
+                    <strong>Objetivo:</strong> ¿Cómo sabremos que la IA funciona? Definir métricas medibles.
+                </div>
+                
+                <div class="task-item">
+                    <div class="task-header">
+                        <div class="task-name">3.1 Métricas Actuales (Baseline)</div>
+                        <div class="task-mandatory">OBLIGATORIO</div>
+                    </div>
+                    <div class="task-desc">
+                        ¿Cuáles son las métricas HOY, antes de IA?
+                    </div>
+                    
+                    <table class="task-table">
+                        <tr>
+                            <th>Métrica</th>
+                            <th>Valor Actual</th>
+                            <th>Cómo se mide</th>
+                        </tr>
+                        <tr>
+                            <td>Tiempo code review</td>
+                            <td><input type="text" class="task-input" placeholder="8 hrs/semana"></td>
+                            <td>GitHub analytics</td>
+                        </tr>
+                        <tr>
+                            <td>Bugs en producción</td>
+                            <td><input type="text" class="task-input" placeholder="12/release"></td>
+                            <td>Jira</td>
+                        </tr>
+                        <tr>
+                            <td>% código duplicado</td>
+                            <td><input type="text" class="task-input" placeholder="18%"></td>
+                            <td>SonarQube</td>
+                        </tr>
+                        <tr>
+                            <td>Líneas código/mes</td>
+                            <td><input type="text" class="task-input" placeholder="3,600"></td>
+                            <td>SonarQube</td>
+                        </tr>
+                    </table>
+                </div>
+                
+                <div class="task-item">
+                    <div class="task-header">
+                        <div class="task-name">3.2 Targets con IA</div>
+                        <div class="task-mandatory">OBLIGATORIO</div>
+                    </div>
+                    <div class="task-desc">
+                        ¿Qué esperamos lograr con IA?
+                    </div>
+                    
+                    <table class="task-table">
+                        <tr>
+                            <th>Métrica</th>
+                            <th>Actual</th>
+                            <th>Target</th>
+                            <th>% Mejora</th>
+                        </tr>
+                        <tr>
+                            <td>Tiempo code review</td>
+                            <td>8 hrs/sem</td>
+                            <td>4 hrs/sem</td>
+                            <td>-50%</td>
+                        </tr>
+                        <tr>
+                            <td>Bugs en prod</td>
+                            <td>12/release</td>
+                            <td>6/release</td>
+                            <td>-50%</td>
+                        </tr>
+                        <tr>
+                            <td>% código duplicado</td>
+                            <td>18%</td>
+                            <td>10%</td>
+                            <td>-44%</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+        </div>
+        
+        <!-- SECCIÓN 4: CASO DE NEGOCIO -->
+        <div class="section">
+            <div class="section-header" onclick="toggleSection(4)">
+                <div class="section-title">
+                    <div class="section-number">4</div>
+                    Caso de Negocio
+                </div>
+                <div class="section-status status-pending" id="status-4">Pendiente</div>
+            </div>
+            <div class="section-content" id="content-4">
+                <div class="info-box success">
+                    <strong>Resumen:</strong> Esto es lo que Architecture recibirá para tomar decisión.
+                </div>
+                
+                <div class="task-item">
+                    <div class="task-header">
+                        <div class="task-name">4.1 Resumen Ejecutivo</div>
+                    </div>
+                    <div class="task-desc">
+                        Resumen de 3-4 líneas del caso de negocio.
+                    </div>
+                    <textarea class="task-input" rows="4" placeholder="Ej: Equipo de Staff Augmentation Java tiene dolor de $117,600/año en code reviews, bugs y código repetitivo. Con una inversión de $1,860/año en Copilot, proyectamos ROI de 2,016%."></textarea>
+                </div>
+                
+                <div class="card-grid">
+                    <div class="card">
+                        <div class="card-title">Costo del Dolor</div>
+                        <div class="card-value">$117,600</div>
+                        <div class="card-desc">Por año</div>
+                    </div>
+                    <div class="card">
+                        <div class="card-title">Inversión IA</div>
+                        <div class="card-value">$1,860</div>
+                        <div class="card-desc">Año 1 (lic + form)</div>
+                    </div>
+                    <div class="card">
+                        <div class="card-title">ROI Proyectado</div>
+                        <div class="card-value">2,016%</div>
+                        <div class="card-desc">Basado en 40% mejora</div>
+                    </div>
+                    <div class="card">
+                        <div class="card-title">Usuarios Piloto</div>
+                        <div class="card-value">8-10</div>
+                        <div class="card-desc">Developers</div>
+                    </div>
+                </div>
+                
+                <div class="example-box">
+                    <div class="example-title">📌 CASO DE NEGOcio COMPLETO:</div>
+                    <p><strong>Área:</strong> Staff Augmentation Java - 9 personas</p>
+                    <p><strong>Dolor:</strong> $117,600/año (code review, bugs, boilerplate)</p>
+                    <p><strong>Solución:</strong> Copilot Business para 8 devs</p>
+                    <p><strong>Inversión:</strong> $960 (lic) + $400 (form) + $500 (impl) = $1,860</p>
+                    <p><strong>Beneficio:</strong> $47,040/año (40% de $117,600)</p>
+                    <p><strong>ROI:</strong> ($47,040 - $1,860) / $1,860 = 2,428%</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- SECCIÓN 5: ENTREGABLES -->
+        <div class="section">
+            <div class="section-header" onclick="toggleSection(5)">
+                <div class="section-title">
+                    <div class="section-number">5</div>
+                    Entregables a Arquitectura
+                </div>
+                <div class="section-status status-pending" id="status-5">Pendiente</div>
+            </div>
+            <div class="section-content" id="content-5">
+                <div class="info-box">
+                    <strong> Checklist:</strong> Estos documentos debe entregar Investigación a Arquitectura.
+                </div>
+                
+                <div class="delivery-section">
+                    <div class="delivery-title">📦 Documentos a Entregar</div>
+                    
+                    <div class="delivery-item">
+                        <div class="delivery-icon">📄</div>
+                        <div class="delivery-info">
+                            <div class="delivery-name">1. INTAKE - Identificación</div>
+                            <div class="delivery-desc">Área, proceso, personas, dolor cuantificado</div>
+                        </div>
+                        <button class="btn btn-secondary" style="padding: 8px 16px; font-size: 12px;">Ver Template</button>
+                    </div>
+                    
+                    <div class="delivery-item">
+                        <div class="delivery-icon">📊</div>
+                        <div class="delivery-info">
+                            <div class="delivery-name">2. BASELINE - Métricas</div>
+                            <div class="delivery-desc">Productividad, calidad, costos actuales</div>
+                        </div>
+                        <button class="btn btn-secondary" style="padding: 8px 16px; font-size: 12px;">Ver Template</button>
+                    </div>
+                    
+                    <div class="delivery-item">
+                        <div class="delivery-icon">💰</div>
+                        <div class="delivery-info">
+                            <div class="delivery-name">3. CASO DE NEGOCIO</div>
+                            <div class="delivery-desc">Resumen ejecutivo con ROI proyectado</div>
+                        </div>
+                        <button class="btn btn-secondary" style="padding: 8px 16px; font-size: 12px;">Ver Template</button>
+                    </div>
+                </div>
+                
+                <div class="task-item" style="margin-top: 20px;">
+                    <div class="task-header">
+                        <div class="task-name">5.1 Revisión de Proyectos Recientes</div>
+                        <div class="task-mandatory">OBLIGATORIO</div>
+                    </div>
+                    <div class="task-desc">
+                        Debe revisar los últimos proyectos del área para validar el dolor.
+                    </div>
+                    
+                    <table class="task-table">
+                        <tr>
+                            <th>Proyecto</th>
+                            <th>Fecha</th>
+                            <th>Problemas identificados</th>
+                            <th>Costo estimado</th>
+                        </tr>
+                        <tr>
+                            <td><input type="text" class="task-input" placeholder="Ej: Cliente X - Módulo Auth"></td>
+                            <td><input type="text" class="task-input" placeholder="Ene 2026"></td>
+                            <td><input type="text" class="task-input" placeholder="3 bugs en prod"></td>
+                            <td><input type="text" class="task-input" placeholder="$5,000"></td>
+                        </tr>
+                        <tr>
+                            <td><input type="text" class="task-input"></td>
+                            <td><input type="text" class="task-input"></td>
+                            <td><input type="text" class="task-input"></td>
+                            <td><input type="text" class="task-input"></td>
+                        </tr>
+                        <tr>
+                            <td><input type="text" class="task-input"></td>
+                            <td><input type="text" class="task-input"></td>
+                            <td><input type="text" class="task-input"></td>
+                            <td><input type="text" class="task-input"></td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+        </div>
+        
+        <!-- BOTONES FINALES -->
+        <div style="text-align: center; margin-top: 40px; padding: 30px; background: #1a1a2e; border-radius: 15px;">
+            <h3 style="margin-bottom: 20px; color: #00d4ff;">🎯 Completar y Enviar a Arquitectura</h3>
+            <p style="color: #888; margin-bottom: 20px;">
+                Una vez completadas las 5 secciones, envíe los documentos al área de Arquitectura.
+            </p>
+            <button class="btn btn-primary" onclick="finalizar()">✅ Finalizar y Generar Entregables</button>
+        </div>
+        
+    </div>
+    
+    <script>
+        let currentSection = 1;
+        const totalSections = 5;
+        
+        function toggleSection(num) {
+            const content = document.getElementById('content-' + num);
+            content.classList.toggle('active');
+        }
+        
+        function updateProgress() {
+            const completed = currentSection - 1;
+            const percentage = (completed / totalSections) * 100;
+            document.querySelector('.progress-fill').style.width = percentage + '%';
+            document.querySelector('.progress-fill').textContent = percentage + '% Completado';
+        }
+        
+        function finalizar() {
+            alert('✅ Documentos generados. Ahora puede entregar a Arquitectura.\n\nDocumentos:\n1. INTAKE\n2. BASELINE\n3. CASO DE NEGOCIO\n4. REVISIÓN DE PROYECTOS');
+        }
+        
+        // Abrir primera sección por defecto
+        document.getElementById('content-1').classList.add('active');
+    </script>
+</body>
+</html>

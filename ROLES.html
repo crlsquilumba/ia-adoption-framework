@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ROLES - Roles y Responsabilidades</title>
+    <style>
+        body { font-family: 'Calibri', Arial, sans-serif; font-size: 11pt; line-height: 1.6; max-width: 800px; margin: 0 auto; padding: 40px; color: #000; background: #fff; }
+        h1 { font-size: 24pt; color: #1a237e; border-bottom: 3px solid #1a237e; padding-bottom: 10px; }
+        h2 { font-size: 16pt; color: #1a237e; margin-top: 30px; border-bottom: 1px solid #ccc; padding-bottom: 5px; }
+        h3 { font-size: 13pt; color: #283593; margin-top: 20px; }
+        table { width: 100%; border-collapse: collapse; margin: 15px 0; }
+        th, td { border: 1px solid #666; padding: 10px; text-align: left; }
+        th { background-color: #1a237e; color: white; }
+        tr:nth-child(even) { background-color: #f5f5f5; }
+        .info-box { background-color: #e3f2fd; border: 2px solid #1976d2; padding: 15px; margin: 20px 0; border-radius: 5px; }
+        ul, ol { margin: 10px 0; padding-left: 25px; }
+        li { margin: 5px 0; }
+        hr { border: none; border-top: 2px solid #1a237e; margin: 30px 0; }
+    </style>
+</head>
+<body>
+
+<h1>Roles y Responsabilidades - Framework de Adopción IA</h1>
+
+<h2>Estructura de Gobernanza</h2>
+
+<p>Este documento define los roles necesarios para ejecutar el framework de adopción de IA, inspirados en modelos de Stanford y adaptados a una organización de ~400 desarrolladores.</p>
+
+<hr>
+
+<h2>Roles de Liderazgo</h2>
+
+<h3>1. AI Adoption Executive Sponsor</h3>
+
+<table>
+    <tr>
+        <th>Aspecto</th>
+        <th>Detalle</th>
+    </tr>
+    <tr>
+        <td><strong>Responsabilidades</strong></td>
+        <td>Patrocinador ejecutivo del proyecto, asegurar presupuesto y recursos, remover bloqueos organizacionales, comunicar visión a alta dirección</td>
+    </tr>
+    <tr>
+        <td><strong>Perfil</strong></td>
+        <td>VP de Ingeniería o CTO, 10+ años en la industria, capacidad de decisión de presupuesto</td>
+    </tr>
+    <tr>
+        <td><strong>Tiempo requerido</strong></td>
+        <td>2-4 horas/semana</td>
+    </tr>
+</table>
+
+<h3>2. AI Adoption Lead (Technical Lead)</h3>
+
+<table>
+    <tr>
+        <th>Aspecto</th>
+        <th>Detalle</th>
+    </tr>
+    <tr>
+        <td><strong>Responsabilidades</strong></td>
+        <td>Líder técnico del programa, definición de estrategia técnica, coordinación entre equipos, reporting de métricas al sponsor, toma de decisiones técnicas diarias</td>
+    </tr>
+    <tr>
+        <td><strong>Perfil</strong></td>
+        <td>Senior Staff Engineer o Engineering Manager, conocimiento profundo de CI/CD y DevOps, habilidad para influir sin autoridad directa</td>
+    </tr>
+    <tr>
+        <td><strong>Tiempo requerido</strong></td>
+        <td>20+ horas/semana (durante piloto)</td>
+    </tr>
+</table>
+
+<h3>3. Product Owner - IA Tools</h3>
+
+<table>
+    <tr>
+        <th>Aspecto</th>
+        <th>Detalle</th>
+    </tr>
+    <tr>
+        <td><strong>Responsabilidades</strong></td>
+        <td>Definición de roadmap de adopción, priorización de features/use cases, gestión del backlog de adopción, definición de éxito del producto</td>
+    </tr>
+    <tr>
+        <td><strong>Perfil</strong></td>
+        <td>Product Manager con experiencia en Developer Tools, entendimiento de workflows de desarrollo</td>
+    </tr>
+    <tr>
+        <td><strong>Tiempo requerido</strong></td>
+        <td>10+ horas/semana</td>
+    </tr>
+</table>
+
+<hr>
+
+<h2>Roles de Ejecución</h2>
+
+<h3>4. Infrastructure Engineer</h3>
+
+<table>
+    <tr>
+        <th>Aspecto</th>
+        <th>Detalle</th>
+    </tr>
+    <tr>
+        <td><strong>Responsabilidades</strong></td>
+        <td>Configuración de licencias y accesos, integración con sistemas existentes, monitoreo de uso y salud del sistema, Troubleshooting técnico</td>
+    </tr>
+    <tr>
+        <td><strong>Perfil</strong></td>
+        <td>DevOps/SRE con experiencia en SaaS, conocimiento de seguridad empresarial</td>
+    </tr>
+    <tr>
+        <td><strong>Cantidad recomendada</strong></td>
+        <td>2 personas</td>
+    </tr>
+</table>
+
+<h3>5. Security & Compliance Lead</h3>
+
+<table>
+    <tr>
+        <th>Aspecto</th>
+        <th>Detalle</th>
+    </tr>
+    <tr>
+        <td><strong>Responsabilidades</strong></td>
+        <td>Evaluación de riesgos de seguridad, políticas de uso de datos, compliance con regulaciones, auditorías periódicas</td>
+    </tr>
+    <tr>
+        <td><strong>Perfil</strong></td>
+        <td>Security Engineer o Compliance Officer, certificaciones relevantes (CISSP, CISM)</td>
+    </tr>
+    <tr>
+        <td><strong>Tiempo requerido</strong></td>
+        <td>5-10 horas/semana</td>
+    </tr>
+</table>
+
+<h3>6. Training Program Manager</h3>
+
+<table>
+    <tr>
+        <th>Aspecto</th>
+        <th>Detalle</th>
+    </tr>
+    <tr>
+        <td><strong>Responsabilidades</strong></td>
+        <td>Diseño del programa de formación, coordinación de sesiones, gestión de materiales, tracking de completion</td>
+    </tr>
+    <tr>
+        <td><strong>Perfil</strong></td>
+        <td>Learning & Development professional, experiencia en developer training</td>
+    </tr>
+    <tr>
+        <td><strong>Tiempo requerido</strong></td>
+        <td>15+ horas/semana durante Fase 3</td>
+    </tr>
+</table>
+
+<hr>
+
+<h2>Roles de Soporte</h2>
+
+<h3>7. AI Champion</h3>
+
+<table>
+    <tr>
+        <th>Aspecto</th>
+        <th>Detalle</th>
+    </tr>
+    <tr>
+        <td><strong>Responsabilidades</strong></td>
+        <td>Primer adoptante en su equipo, mentor y soporte para compañeros, recopilación de feedback, identificación de blockers, celebración de wins</td>
+    </tr>
+    <tr>
+        <td><strong>Perfil</strong></td>
+        <td>Desarrollador influyente en su equipo, habilidades blandas desarrolladas, entusiasmo por nuevas tecnologías</td>
+    </tr>
+    <tr>
+        <td><strong>Cantidad recomendada</strong></td>
+        <td>1 por cada 20-30 desarrolladores (15-20 champions para 400 devs)</td>
+    </tr>
+</table>
+
+<h3>8. Documentation Lead</h3>
+
+<table>
+    <tr>
+        <th>Aspecto</th>
+        <th>Detalle</th>
+    </tr>
+    <tr>
+        <td><strong>Responsabilidades</strong></td>
+        <td>Creación de documentación interna, mantenimiento de wiki/guides, actualización de mejores prácticas, QA de contenido generado</td>
+    </tr>
+    <tr>
+        <td><strong>Perfil</strong></td>
+        <td>Desarrollador con habilidades de escritura, conocimiento de la herramienta</td>
+    </tr>
+    <tr>
+        <td><strong>Cantidad recomendada</strong></td>
+        <td>1-2 personas</td>
+    </tr>
+</table>
+
+<hr>
+
+<h2>Matrix de Responsabilidades (RACI)</h2>
+
+<table>
+    <tr>
+        <th>Actividad</th>
+        <th>Executive Sponsor</th>
+        <th>Adoption Lead</th>
+        <th>Infra Engineer</th>
+        <th>Security Lead</th>
+        <th>Training PM</th>
+        <th>Champion</th>
+    </tr>
+    <tr>
+        <td>Aprobar presupuesto</td>
+        <td>A</td>
+        <td>R</td>
+        <td>C</td>
+        <td>C</td>
+        <td>I</td>
+        <td>I</td>
+    </tr>
+    <tr>
+        <td>Configurar licencias</td>
+        <td>I</td>
+        <td>A</td>
+        <td>R</td>
+        <td>C</td>
+        <td>I</td>
+        <td>I</td>
+    </tr>
+    <tr>
+        <td>Seleccionar pilotos</td>
+        <td>A</td>
+        <td>R</td>
+        <td>C</td>
+        <td>C</td>
+        <td>I</td>
+        <td>C</td>
+    </tr>
+    <tr>
+        <td>Ejecutar piloto</td>
+        <td>I</td>
+        <td>A</td>
+        <td>R</td>
+        <td>C</td>
+        <td>R</td>
+        <td>R</td>
+    </tr>
+    <tr>
+        <td>Diseñar training</td>
+        <td>C</td>
+        <td>A</td>
+        <td>I</td>
+        <td>C</td>
+        <td>R</td>
+        <td>C</td>
+    </tr>
+    <tr>
+        <td>Capacitar usuarios</td>
+        <td>I</td>
+        <td>A</td>
+        <td>C</td>
+        <td>C</td>
+        <td>R</td>
+        <td>R</td>
+    </tr>
+    <tr>
+        <td>Monitorear métricas</td>
+        <td>I</td>
+        <td>R</td>
+        <td>R</td>
+        <td>C</td>
+        <td>I</td>
+        <td>R</td>
+    </tr>
+    <tr>
+        <td>Reportar progreso</td>
+        <td>A</td>
+        <td>R</td>
+        <td>I</td>
+        <td>I</td>
+        <td>I</td>
+        <td>I</td>
+    </tr>
+</table>
+
+<p><strong>R:</strong> Responsible, <strong>A:</strong> Accountable, <strong>C:</strong> Consulted, <strong>I:</strong> Informed</p>
+
+<hr>
+
+<h2>Skills Requeridos por Rol</h2>
+
+<h3>AI Adoption Lead</h3>
+
+<table>
+    <tr>
+        <th>Tipo</th>
+        <th>Skills</th>
+    </tr>
+    <tr>
+        <td><strong>Technical</strong></td>
+        <td>Experiencia con GitHub Copilot o Claude Code, conocimiento de CI/CD pipelines, capacidad de análisis de datos, skills de integración de APIs</td>
+    </tr>
+    <tr>
+        <td><strong>Soft</strong></td>
+        <td>Comunicación ejecutiva, gestión de stakeholders, resolución de conflictos, influencia sin autoridad</td>
+    </tr>
+</table>
+
+<h3>AI Champion</h3>
+
+<table>
+    <tr>
+        <th>Tipo</th>
+        <th>Skills</th>
+    </tr>
+    <tr>
+        <td><strong>Technical</strong></td>
+        <td>Experiencia avanzada en al menos un stack, capacidad de teaching técnico, conocimiento de debugging</td>
+    </tr>
+    <tr>
+        <td><strong>Soft</strong></td>
+        <td>Empatía, paciencia, habilidades de presentación, adaptabilidad</td>
+    </tr>
+</table>
+
+<h3>Infrastructure Engineer</h3>
+
+<table>
+    <tr>
+        <th>Tipo</th>
+        <th>Skills</th>
+    </tr>
+    <tr>
+        <td><strong>Technical</strong></td>
+        <td>Administración de GitHub Enterprise, conocimiento de OAuth/SAML, experiencia con SaaS integrations, scripting (Bash, Python)</td>
+    </tr>
+    <tr>
+        <td><strong>Soft</strong></td>
+        <td>Atención al detalle, documentación, trabajo bajo presión</td>
+    </tr>
+</table>
+
+<hr>
+
+<h2>Criteria de Selección - AI Champions</h2>
+
+<h3>Requisitos Obligatorios</h3>
+<ul>
+    <li><span style="border:1px solid #000; padding:2px 8px;">☐</span> Mínimo 2 años en la empresa</li>
+    <li><span style="border:1px solid #000; padding:2px 8px;">☐</span> Evaluación de performance en top 30%</li>
+    <li><span style="border:1px solid #000; padding:2px 8px;">☐</span> Currículum de colaboración demostrado</li>
+    <li><span style="border:1px solid #000; padding:2px 8px;">☐</span> Interés genuino en IA</li>
+</ul>
+
+<h3>Requisitos Deseables</h3>
+<ul>
+    <li><span style="border:1px solid #000; padding:2px 8px;">☐</span> Experiencia previa con Copilot/Claude</li>
+    <li><span style="border:1px solid #000; padding:2px 8px;">☐</span> Participación en iniciativas de tech leadership</li>
+    <li><span style="border:1px solid #000; padding:2px 8px;">☐</span> Habilidades de mentoring</li>
+    <li><span style="border:1px solid #000; padding:2px 8px;">☐</span> Comunidad interna activa</li>
+</ul>
+
+<hr>
+
+<h2>Proceso de Selección de Champions</h2>
+
+<ol>
+    <li><strong>Nomination (Semana 1):</strong> Self-nomination o Manager nomination</li>
+    <li><strong>Screening (Semana 2):</strong> Review de performance y Entrevista con Adoption Lead</li>
+    <li><strong>Selección (Semana 3):</strong> Confirmación de disponibilidad y Asignación a equipos</li>
+    <li><strong>Onboarding (Semana 4):</strong> Training intensivo y Asignación de projects piloto</li>
+</ol>
+
+<hr>
+
+<h2>Compensación y Reconocimiento</h2>
+
+<h3>Para Champions</h3>
+<table>
+    <tr>
+        <th>Tipo</th>
+        <th>Detalle</th>
+    </tr>
+    <tr>
+        <td><strong>Monetario</strong></td>
+        <td>Bonus de $500-1000 al completar programa</td>
+    </tr>
+    <tr>
+        <td><strong>Career</strong></td>
+        <td>Prioridad en promociones</td>
+    </tr>
+    <tr>
+        <td><strong>Acceso</strong></td>
+        <td>Early access a nuevas features</td>
+    </tr>
+    <tr>
+        <td><strong>Visibilidad</strong></td>
+        <td>Reconocimiento en all-hands</td>
+    </tr>
+    <tr>
+        <td><strong>Learning</strong></td>
+        <td>Presupuesto para cursos ($500/año)</td>
+    </tr>
+</table>
+
+<h3>Para Adoption Lead</h3>
+<ul>
+    <li><strong>Monetario:</strong> Incluye en package salarial</li>
+    <li><strong>Career:</strong> Camino hacia Technical Fellow o Engineering Manager</li>
+    <li><strong>Visibilidad:</strong> Reporte directo a VP/CTO</li>
+</ul>
+
+<hr>
+
+<h2>Governance y Decisiones</h2>
+
+<table>
+    <tr>
+        <th>Reunión</th>
+        <th>Frecuencia</th>
+        <th>Duración</th>
+        <th>Participantes</th>
+    </tr>
+    <tr>
+        <td>Daily Standups</td>
+        <td>Primer mes de piloto</td>
+        <td>15 minutos</td>
+        <td>Adoption Lead, Champions</td>
+    </tr>
+    <tr>
+        <td>Weekly Review</td>
+        <td>Semanal</td>
+        <td>1 hora</td>
+        <td>Todos los roles de ejecución</td>
+    </tr>
+    <tr>
+        <td>Bi-weekly Steering</td>
+        <td>Quincenal</td>
+        <td>1 hora</td>
+        <td>Executive Sponsor, Adoption Lead, Product Owner</td>
+    </tr>
+    <tr>
+        <td>Monthly Executive Update</td>
+        <td>Mensual</td>
+        <td>30 minutos</td>
+        <td>CTO, VP Eng, Adoption Lead</td>
+    </tr>
+</table>
+
+</body>
+</html>

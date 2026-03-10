@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>APROBACIÓN COMITÉ IA</title>
+    <style>
+        body { font-family: Arial; font-size: 11pt; max-width: 700px; margin: 0 auto; padding: 30px; color: #000; background: #fff; }
+        h1 { font-size: 16pt; color: #1a237e; border-bottom: 2px solid #1a237e; padding-bottom: 8px; }
+        h2 { font-size: 12pt; color: #283593; margin-top: 18px; border-bottom: 1px solid #ddd; padding-bottom: 4px; }
+        .field { margin-bottom: 10px; }
+        .field label { display: block; font-weight: bold; margin-bottom: 3px; font-size: 10pt; }
+        .field input, .field select, .field textarea { width: 100%; padding: 6px; border: 1px solid #666; border-radius: 4px; font-size: 10pt; }
+        table { width: 100%; border-collapse: collapse; margin: 10px 0; }
+        th, td { border: 1px solid #666; padding: 8px; text-align: left; font-size: 10pt; }
+        th { background: #1a237e; color: white; }
+        .section { background: #f5f5f5; padding: 12px; border-radius: 6px; margin: 12px 0; }
+        .info { background: #e3f2fd; padding: 10px; border-radius: 5px; font-size: 10pt; }
+        .approved { background: #d4edda; border-left: 4px solid #28a745; }
+        .rejected { background: #f8d7da; border-left: 4px solid #dc3545; }
+    </style>
+</head>
+<body>
+
+<h1>APROBACIÓN COMITÉ IA</h1>
+
+<div class="info">
+    El Comité IA revisa la solicitud de Investigación y aprueba o rechaza.
+</div>
+
+<div style="background: #ffc107; color: #000; padding: 10px; border-radius: 5px; margin-bottom: 15px; font-size: 10pt;">
+    <strong>📥 Para descargar a Word:</strong> Abre este archivo en tu navegador, selecciona todo (Ctrl+A), copia (Ctrl+C), pega en Word (Ctrl+V) y guarda como .docx
+</div>
+
+<!-- DATOS -->
+<h2>1. DATOS DE LA SOLICITUD</h2>
+
+<div class="field">
+    <label>Proyecto:</label>
+    <input type="text">
+</div>
+
+<div class="field">
+    <label>Área solicitante:</label>
+    <input type="text">
+</div>
+
+<div class="field">
+    <label>Fecha de solicitud:</label>
+    <input type="text">
+</div>
+
+<!-- RESUMEN -->
+<h2>2. RESUMEN DE LA SOLICITUD</h2>
+
+<div class="section">
+    <div class="field">
+        <label>Caso de uso:</label>
+        <textarea rows="2"></textarea>
+    </div>
+    <div class="field">
+        <label>Personas beneficiarias:</label>
+        <input type="text">
+    </div>
+    <div class="field">
+        <label>Inversión solicitada:</label>
+        <input type="text">
+    </div>
+    <div class="field">
+        <label>ROI proyectado:</label>
+        <input type="text">
+    </div>
+</div>
+
+<!-- EVALUACIÓN -->
+<h2>3. EVALUACIÓN DEL COMITÉ</h2>
+
+<div class="field">
+    <label>Comentarios del Comité:</label>
+    <textarea rows="3"></textarea>
+</div>
+
+<div class="field">
+    <label>Prioridad:</label>
+    <select>
+        <option>Alta</option>
+        <option>Media</option>
+        <option>Baja</option>
+    </select>
+</div>
+
+<!-- DECISIÓN -->
+<h2>4. DECISIÓN</h2>
+
+<div class="section approved">
+    <div class="field">
+        <label><strong>DECISIÓN:</strong></label>
+        <select>
+            <option>APROBADO</option>
+            <option>APROBADO CON CONDICIONES</option>
+            <option>RECHAZADO</option>
+            <option>PENDIENTE</option>
+        </select>
+    </div>
+</div>
+
+<!-- CONDICIONES -->
+<h2>5. CONDICIONES (si aplica)</h2>
+
+<textarea rows="3" placeholder="Si hay condiciones, especificarlas"></textarea>
+
+<!-- FIRMAS COMITÉ -->
+<h2>6. FIRMAS DEL COMITÉ</h2>
+
+<table>
+    <tr>
+        <th>Miembro</th>
+        <th>Nombre</th>
+        <th>Fecha</th>
+        <th>Firma</th>
+    </tr>
+    <tr>
+        <td>CTO</td>
+        <td></td>
+        <td></td>
+        <td></td>
+    </tr>
+    <tr>
+        <td>VP Engineering</td>
+        <td></td>
+        <td></td>
+        <td></td>
+    </tr>
+    <tr>
+        <td>AI Lead</td>
+        <td></td>
+        <td></td>
+        <td></td>
+    </tr>
+    <tr>
+        <td>Finance</td>
+        <td></td>
+        <td></td>
+        <td></td>
+    </tr>
+</table>
+
+<div class="section rejected">
+    <strong>Nota:</strong> Esta aprobación es formal. Sin esta firma, NO se asigna arquitecto ni se implementa.
+</div>
+
+</body>
+</html>

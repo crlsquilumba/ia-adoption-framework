@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>REQUISITOS - Artefactos a Solicitar</title>
+    <style>
+        body { font-family: 'Calibri', Arial, sans-serif; font-size: 11pt; line-height: 1.6; max-width: 800px; margin: 0 auto; padding: 40px; color: #000; background: #fff; }
+        h1 { font-size: 24pt; color: #1a237e; border-bottom: 3px solid #1a237e; padding-bottom: 10px; }
+        h2 { font-size: 16pt; color: #1a237e; margin-top: 30px; border-bottom: 1px solid #ccc; padding-bottom: 5px; }
+        h3 { font-size: 13pt; color: #283593; margin-top: 20px; }
+        table { width: 100%; border-collapse: collapse; margin: 15px 0; }
+        th, td { border: 1px solid #666; padding: 10px; text-align: left; }
+        th { background-color: #1a237e; color: white; }
+        tr:nth-child(even) { background-color: #f5f5f5; }
+        .info-box { background-color: #e3f2fd; border: 2px solid #1976d2; padding: 15px; margin: 20px 0; border-radius: 5px; }
+        .warning-box { background-color: #fff3cd; border: 2px solid #ffc107; padding: 15px; margin: 20px 0; border-radius: 5px; }
+        .success-box { background-color: #d4edda; border: 2px solid #28a745; padding: 15px; margin: 20px 0; border-radius: 5px; }
+        ul, ol { margin: 10px 0; padding-left: 25px; }
+        li { margin: 5px 0; }
+        hr { border: none; border-top: 2px solid #1a237e; margin: 30px 0; }
+    </style>
+</head>
+<body>
+
+<h1>Artefactos a Solicitar al Área de Investigación</h1>
+
+<h2>Contexto</h2>
+
+<p>El área de investigación debe transformar su output en entregables útiles para la adopción. Este documento lista exactamente qué artefactos pedir, en qué formato, y con qué contenido mínimo para que tengan valor real.</p>
+
+<hr>
+
+<h2>Artefactos Estratégicos</h2>
+
+<h3>1. Matriz de Priorización de Proyectos</h3>
+
+<p><strong>¿Qué es?</strong> Documento que mapea todos los proyectos de la empresa y los prioriza según potencial de mejora con IA.</p>
+
+<p><strong>Contenido mínimo requerido:</strong></p>
+
+<table>
+    <tr>
+        <th>Proyecto</th>
+        <th>Tecnología</th>
+        <th>Complejidad</th>
+        <th>Equipo</th>
+        <th>Impacto ROI</th>
+        <th>Prioridad</th>
+    </tr>
+    <tr>
+        <td>API Core</td>
+        <td>Java</td>
+        <td>Alta</td>
+        <td>15 devs</td>
+        <td>$150K/año</td>
+        <td>1</td>
+    </tr>
+    <tr>
+        <td>Frontend</td>
+        <td>React</td>
+        <td>Media</td>
+        <td>10 devs</td>
+        <td>$80K/año</td>
+        <td>2</td>
+    </tr>
+</table>
+
+<p><strong>Por qué lo necesitas:</strong> Para justificar el roadmap y saber dónde empezar el piloto.</p>
+<p><strong>Formato:</strong> Excel/CSV + Presentación ejecutiva</p>
+
+<h3>2. Informe de Viabilidad Técnica</h3>
+
+<p><strong>¿Qué es?</strong> Análisis de compatibilidad de Copilot/Claude con la infraestructura actual.</p>
+
+<p><strong>Contenido mínimo requerido:</strong></p>
+<ul>
+    <li>IDEs utilizados (VS Code, IntelliJ, etc.)</li>
+    <li>Versiones de Git</li>
+    <li>Políticas de red/firewall</li>
+    <li>Storage y datos procesados</li>
+    <li>Conflictos con políticas de seguridad existentes</li>
+</ul>
+
+<p><strong>Por qué lo necesitas:</strong> Para evitar bloqueos técnicos en la implementación.</p>
+<p><strong>Formato:</strong> PDF técnico + checklist de requisitos</p>
+
+<h3>3. Análisis Comparativo Herramientas</h3>
+
+<p><strong>¿Qué es?</strong> Estudio detallado de Copilot vs Claude Code para la empresa.</p>
+
+<p><strong>Contenido mínimo requerido:</strong></p>
+
+<table>
+    <tr>
+        <th>Feature</th>
+        <th>Copilot</th>
+        <th>Claude Code</th>
+        <th>Recomendación</th>
+    </tr>
+    <tr>
+        <td>Code completion</td>
+        <td>✅</td>
+        <td>✅</td>
+        <td>Copilot</td>
+    </tr>
+    <tr>
+        <td>Code review</td>
+        <td>⚠️ Limitado</td>
+        <td>✅ Avanzado</td>
+        <td>Claude</td>
+    </tr>
+    <tr>
+        <td>Refactoring</td>
+        <td>✅ Básico</td>
+        <td>✅ Avanzado</td>
+        <td>Claude</td>
+    </tr>
+    <tr>
+        <td>Security scanning</td>
+        <td>✅</td>
+        <td>✅</td>
+        <td>Ambos</td>
+    </tr>
+    <tr>
+        <td>Price/user/month</td>
+        <td>$10</td>
+        <td>$20+</td>
+        <td>Copilot</td>
+    </tr>
+</table>
+
+<p><strong>Por qué lo necesitas:</strong> Para decidir estrategia de licencias y uso.</p>
+<p><strong>Formato:</strong> PDF + spreadsheet con análisis</p>
+
+<h3>4. Business Case con ROI</h3>
+
+<p><strong>¿Qué es?</strong> Documento financiero para presentar a executives.</p>
+
+<p><strong>Contenido mínimo requerido:</strong></p>
+<ul>
+    <li>Costos (licencias, formación, implementación)</li>
+    <li>Beneficios cuantificados (horas ahorradas, bugs evitados)</li>
+    <li>ROI proyectado</li>
+    <li>Payback period</li>
+    <li>Riesgo de no adoptar</li>
+</ul>
+
+<p><strong>Por qué lo necesitas:</strong> Para obtener aprobación de presupuesto.</p>
+<p><strong>Formato:</strong> Presentación ejecutiva (10-15 slides) + Excel con proyecciones</p>
+
+<hr>
+
+<h2>Artefactos de Formación</h2>
+
+<h3>5. Curriculum de Capacitación</h3>
+
+<p><strong>¿Qué es?</strong> Programa estructurado de formación por niveles.</p>
+
+<p><strong>Contenido mínimo requerido:</strong></p>
+
+<table>
+    <tr>
+        <th>Nivel</th>
+        <th>Duración</th>
+        <th>Contenido</th>
+    </tr>
+    <tr>
+        <td>Nivel 1: Fundamentos</td>
+        <td>4 horas</td>
+        <td>Intro IA, Copilot Basics, Claude Basics, Mejores Prácticas, Hands-on</td>
+    </tr>
+    <tr>
+        <td>Nivel 2: Intermedio</td>
+        <td>8 horas</td>
+        <td>Patrones avanzados, Workflows, Troubleshooting, Casos por stack</td>
+    </tr>
+    <tr>
+        <td>Nivel 3: Avanzado</td>
+        <td>12 horas</td>
+        <td>Custom instructions, CI/CD integration, AI-powered features, Mentoring</td>
+    </tr>
+</table>
+
+<p><strong>Por qué lo necesitas:</strong> Para estandarizar la formación y medir progreso.</p>
+<p><strong>Formato:</strong> Slides + Labs + Videos</p>
+
+<h3>6. Material Didáctico por Herramienta</h3>
+
+<p><strong>¿Qué es?</strong> Contenido específico para cada herramienta.</p>
+
+<p><strong>Para GitHub Copilot:</strong></p>
+<ul>
+    <li>Quick start guide</li>
+    <li>Shortcuts y tips</li>
+    <li>Configuración recomendada</li>
+    <li>Casos de uso por lenguaje</li>
+    <li>Troubleshooting común</li>
+</ul>
+
+<p><strong>Para Claude Code:</strong></p>
+<ul>
+    <li>Quick start guide</li>
+    <li>CLI commands reference</li>
+    <li>Integration guides</li>
+    <li>Best practices</li>
+    <li>Troubleshooting</li>
+</ul>
+
+<p><strong>Por qué lo necesitas:</strong> Para que los devs tengan referencia rápida.</p>
+<p><strong>Formato:</strong> PDFs + Cheat sheets (1 página)</p>
+
+<h3>7. Laboratorio Práctico</h3>
+
+<p><strong>¿Qué es?</strong> Ejercicios prácticos para hands-on.</p>
+
+<p><strong>Contenido mínimo requerido:</strong></p>
+
+<table>
+    <tr>
+        <th>Lab</th>
+        <th>Task</th>
+        <th>Goal</th>
+        <th>Time</th>
+    </tr>
+    <tr>
+        <td>Lab 1</td>
+        <td>Completar función de login</td>
+        <td>80% completado con IA</td>
+        <td>30 min</td>
+    </tr>
+    <tr>
+        <td>Lab 2</td>
+        <td>Review de PR con Claude</td>
+        <td>Identificar 3 issues</td>
+        <td>20 min</td>
+    </tr>
+</table>
+
+<p><strong>Por qué lo necesitas:</strong> Para validar aprendizaje en formación.</p>
+<p><strong>Formato:</strong> Repositorio Git con ejercicios + solución</p>
+
+<hr>
+
+<h2>Artefactos de Métricas</h2>
+
+<h3>8. Baseline de Productividad Actual</h3>
+
+<p><strong>¿Qué es?</strong> Datos de productividad antes de IA.</p>
+
+<p><strong>Contenido mínimo requerido:</strong></p>
+<ul>
+    <li>Velocity promedio por equipo</li>
+    <li>Tiempo promedio en code review</li>
+    <li>Tasa de bugs por release</li>
+    <li>Tiempo de onboarding</li>
+    <li>Líneas de código por developer/mes</li>
+</ul>
+
+<p><strong>Por qué lo necesitas:</strong> Para comparar y demostrar mejora post-IA.</p>
+<p><strong>Formato:</strong> Dashboard + Export de Jira/Git</p>
+
+<h3>9. Framework de Métricas</h3>
+
+<p><strong>¿Qué es?</strong> Definición de KPIs a trackear.</p>
+
+<p><strong>Contenido mínimo requerido:</strong></p>
+<ul>
+    <li>Definición de cada métrica</li>
+    <li>Método de cálculo</li>
+    <li>Frecuencia de medición</li>
+    <li>Dashboard template</li>
+    <li>Alerts thresholds</li>
+</ul>
+
+<p><strong>Por qué lo necesitas:</strong> Para medir éxito consistentemente.</p>
+<p><strong>Formato:</strong> Documento + Templates de dashboard</p>
+
+<h3>10. Template de Reporte Semanal</h3>
+
+<p><strong>¿Qué es?</strong> Formato estándar para status updates.</p>
+
+<p><strong>Contenido requerido:</strong></p>
+<ul>
+    <li>Adoption rate</li>
+    <li>Top features used</li>
+    <li>Blockers identificados</li>
+    <li>Wins celebrados</li>
+    <li>Próxima semana goals</li>
+</ul>
+
+<p><strong>Por qué lo necesitas:</strong> Para reporting consistente.</p>
+<p><strong>Formato:</strong> Markdown template + Ejemplo</p>
+
+<hr>
+
+<h2>Artefactos de Governance</h2>
+
+<h3>11. Política de Uso de IA</h3>
+
+<p><strong>¿Qué es?</strong> Guidelines de uso responsable.</p>
+
+<p><strong>Contenido mínimo requerido:</strong></p>
+<ul>
+    <li>Datos que NO pueden enviarse a IA</li>
+    <li>Casos de uso permitidos</li>
+    <li>Review requirements</li>
+    <li>Compliance requirements</li>
+    <li>Consequences de misuse</li>
+</ul>
+
+<p><strong>Por qué lo necesitas:</strong> Para evitar riesgos de seguridad.</p>
+<p><strong>Formato:</strong> PDF + Acknowledgment form</p>
+
+<h3>12. Plan de Comunicación</h3>
+
+<p><strong>¿Qué es?</strong> Estrategia de comunicación del cambio.</p>
+
+<p><strong>Contenido mínimo requerido:</strong></p>
+<ul>
+    <li>Mensajes clave por audiencia</li>
+    <li>Canales de comunicación</li>
+    <li>Frecuencia</li>
+    <li>Q&A prepared</li>
+    <li>Announcement timeline</li>
+</ul>
+
+<p><strong>Por qué lo necesitas:</strong> Para manejar el cambio efectivamente.</p>
+<p><strong>Formato:</strong> Documento + Calendario</p>
+
+<hr>
+
+<h2>Artefactos Técnicos</h2>
+
+<h3>13. Setup Guide Técnico</h3>
+
+<p><strong>¿Qué es?</strong> Instrucciones de instalación/configuración.</p>
+
+<p><strong>Contenido mínimo requerido:</strong></p>
+<ul>
+    <li>Requisitos de sistema</li>
+    <li>Pasos de instalación</li>
+    <li>Configuración de empresa</li>
+    <li>Troubleshooting inicial</li>
+    <li>Verification steps</li>
+</ul>
+
+<p><strong>Por qué lo necesitas:</strong> Para deployment consistente.</p>
+<p><strong>Formato:</strong> PDF + Video</p>
+
+<h3>14. Integración con CI/CD</h3>
+
+<p><strong>¿Qué es?</strong> Pipelines para incorporar IA en DevOps.</p>
+
+<p><strong>Contenido requerido:</strong></p>
+<ul>
+    <li>GitHub Actions workflow</li>
+    <li>Pre-commit hooks</li>
+    <li>Code quality gates</li>
+    <li>Security scanning</li>
+</ul>
+
+<p><strong>Por qué lo necesitas:</strong> Para embedding en workflows.</p>
+<p><strong>Formato:</strong> Código en repositorio + Documentación</p>
+
+<hr>
+
+<h2>Checklist de Entregables</h2>
+
+<h3>Para Aprobación (Semana 4)</h3>
+<ul>
+    <li><span style="border:1px solid #000; padding:2px 8px;">☐</span> Matriz de Priorización</li>
+    <li><span style="border:1px solid #000; padding:2px 8px;">☐</span> Informe Viabilidad Técnica</li>
+    <li><span style="border:1px solid #000; padding:2px 8px;">☐</span> Análisis Comparativo</li>
+    <li><span style="border:1px solid #000; padding:2px 8px;">☐</span> Business Case con ROI</li>
+</ul>
+
+<h3>Para Formación (Semana 12)</h3>
+<ul>
+    <li><span style="border:1px solid #000; padding:2px 8px;">☐</span> Curriculum</li>
+    <li><span style="border:1px solid #000; padding:2px 8px;">☐</span> Material Didáctico</li>
+    <li><span style="border:1px solid #000; padding:2px 8px;">☐</span> Laboratorios Prácticos</li>
+</ul>
+
+<h3>Para Métricas (Semana 4)</h3>
+<ul>
+    <li><span style="border:1px solid #000; padding:2px 8px;">☐</span> Baseline de Productividad</li>
+    <li><span style="border:1px solid #000; padding:2px 8px;">☐</span> Framework de Métricas</li>
+    <li><span style="border:1px solid #000; padding:2px 8px;">☐</span> Template de Reporte</li>
+</ul>
+
+<h3>Para Governance (Semana 8)</h3>
+<ul>
+    <li><span style="border:1px solid #000; padding:2px 8px;">☐</span> Política de Uso</li>
+    <li><span style="border:1px solid #000; padding:2px 8px;">☐</span> Plan de Comunicación</li>
+    <li><span style="border:1px solid #000; padding:2px 8px;">☐</span> Setup Guide</li>
+    <li><span style="border:1px solid #000; padding:2px 8px;">☐</span> Integración CI/CD</li>
+</ul>
+
+<hr>
+
+<h2>Valor Agregado que Debe Tener la Investigación</h2>
+
+<p>Para que la investigación tenga valor, cada artefacto debe:</p>
+
+<ol>
+    <li><strong>Ser específico</strong> - No genérico, adaptado a la empresa</li>
+    <li><strong>Ser cuantificable</strong> - Números reales, no estimaciones vagas</li>
+    <li><strong>Ser accionable</strong> - Conclusiones claras y siguientes pasos</li>
+    <li><strong>Ser aprobado</strong> - Con sign-off de stakeholders</li>
+</ol>
+
+<h3>Preguntas de Validación</h3>
+
+<p>Antes de aceptar un artefacto, responde:</p>
+<ul>
+    <li>¿Tiene datos reales de la empresa?</li>
+    <li>¿Las conclusiones son claras?</li>
+    <li>¿Sé qué hacer con esta información?</li>
+    <li>¿Está aprobado por el sponsor?</li>
+</ul>
+
+</body>
+</html>
